@@ -17,7 +17,7 @@
   <!-- Menu rendered automatically -->
   <header class="topbar"></header>
 
-  <main class="admin-page-main">
+  <main class="admin-page-main chat-page">
     <h1 class="page-title">WhatsApp Chat</h1>
     <p class="page-subtitle">Gestiona conversaciones de WhatsApp en tiempo real con tus clientes.</p>
 
@@ -120,7 +120,9 @@
   <script src="../static/js/admin-auth.js"></script>
   <script src="../static/js/admin-api.js"></script>
   <script src="../static/js/menu-component.js"></script>
-  <script>
+  <script type="module">
+    import { escapeHtml } from '../src/core/utils.js';
+
     (function() {
       const convListEl = document.getElementById('conversations-list');
       const convSearchEl = document.getElementById('conv-search');
@@ -148,6 +150,7 @@
       const manualPhoneError = document.getElementById('manual-phone-error');
       const clientPickerContainer = document.getElementById('client-picker-container');
 
+      const phoneScreen = window.matchMedia('(max-width: 880px)');
       let currentConvId = null;
       let pollingInterval = null;
       let allClientsWithPhone = [];
@@ -274,20 +277,20 @@
             const isNew = !isFirstLoad && !knownConvIds.has(c.id);
             knownConvIds.add(c.id);
 
-            const name = c.client_name || c.phone || 'Contacto';
-            const phone = c.phone || '';
+            const name = escapeHtml(c.client_name || c.phone || 'Contacto');
+            const phone = escapeHtml(c.phone || '');
             const initial = name.charAt(0).toUpperCase();
             const timeStr = c.last_message_at ? new Date(c.last_message_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
             const isActive = c.id === currentConvId ? 'active' : '';
 
             const avatarHtml = c.avatar_url
-              ? `<img src="${c.avatar_url}" class="conv-avatar-img" alt="${name}" />`
+              ? `<img src="${escapeHtml(c.avatar_url)}" class="conv-avatar-img" alt="${name}" />`
               : `<div class="conv-avatar">${initial}</div>`;
 
             const showSubPhone = phone && phone !== name;
 
             return `
-              <div class="conv-item ${isActive}" data-id="${c.id}" data-phone="${phone}" data-name="${name}" data-avatar="${c.avatar_url || ''}">
+              <div class="conv-item ${isActive}" data-id="${c.id}" data-phone="${phone}" data-name="${name}" data-avatar="${escapeHtml(c.avatar_url)}">
                 ${avatarHtml}
                 <div class="conv-info">
                   <div class="conv-top">
@@ -295,7 +298,7 @@
                     <span class="conv-time">${timeStr}</span>
                   </div>
                   ${showSubPhone ? `<div class="conv-sub-phone">${phone}</div>` : ''}
-                  <div class="conv-last-msg">${c.last_message || 'Sin mensajes'}</div>
+                  <div class="conv-last-msg">${escapeHtml(c.last_message || 'Sin mensajes')}</div>
                 </div>
                 ${c.unread_count > 0 ? `<div class="conv-badge">${c.unread_count}</div>` : (isNew ? '<div class="conv-badge" style="background:#6366f1;">Nueva</div>' : '')}
               </div>
@@ -320,6 +323,10 @@
 
       async function openConversation(convId, name, phone, avatarUrl = '') {
         currentConvId = convId;
+        if (phoneScreen.matches && !chatLayoutContainer.classList.contains('is-chat-open')) {
+          history.pushState({ chat: true }, '');
+        }
+        chatLayoutContainer.classList.add('is-chat-open');
         
         // Highlight in sidebar
         document.querySelectorAll('.conv-item').forEach(el => {
@@ -333,24 +340,27 @@
         });
 
         const avatarHeaderHtml = avatarUrl
-          ? `<img src="${avatarUrl}" class="conv-avatar-img" style="width:44px;height:44px;" alt="${name}" />`
-          : `<div class="conv-avatar" style="width:44px;height:44px;font-size:1.1rem;">${name.charAt(0).toUpperCase()}</div>`;
+          ? `<img src="${escapeHtml(avatarUrl)}" class="conv-avatar-img" style="width:44px;height:44px;" alt="" />`
+          : `<div class="conv-avatar" style="width:44px;height:44px;font-size:1.1rem;">${escapeHtml(name.charAt(0).toUpperCase())}</div>`;
 
         // Render chat layout header
         chatWindowEl.innerHTML = `
           <div class="chat-header">
+            <button id="btn-back-to-list" class="chat-back" type="button" aria-label="Volver a las conversaciones">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron-left"></use></svg>
+            </button>
             <div class="chat-user-details">
               ${avatarHeaderHtml}
               <div>
-                <h3 class="chat-user-name">${name}</h3>
-                <span class="chat-user-phone">${phone}</span>
+                <h3 class="chat-user-name">${escapeHtml(name)}</h3>
+                <span class="chat-user-phone">${escapeHtml(phone)}</span>
               </div>
             </div>
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <div class="chat-header-actions">
               <button id="btn-toggle-client-panel" class="btn btn-secondary btn-sm" type="button" title="Ver Ficha del Cliente">
-                Ficha Cliente
+                Ficha
               </button>
-              <button id="btn-refresh-msgs" class="btn btn-secondary btn-sm" type="button">Actualizar</button>
+              <button id="btn-refresh-msgs" class="btn btn-secondary btn-sm chat-refresh" type="button">Actualizar</button>
             </div>
           </div>
           <div id="messages-container" class="chat-messages">
@@ -358,7 +368,9 @@
           </div>
           <form id="chat-form" class="chat-footer">
             <input id="chat-input-text" class="chat-input" placeholder="Escribe un mensaje de WhatsApp..." required autocomplete="off" />
-            <button class="btn btn-primary btn-send" type="submit">Enviar</button>
+            <button class="btn btn-primary btn-send" type="submit" aria-label="Enviar">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#send"></use></svg>
+            </button>
           </form>
         `;
 
@@ -378,7 +390,7 @@
           const tempMsgHtml = `
             <div class="msg-bubble-wrap outbound temp-msg">
               <div class="msg-bubble">
-                ${text}
+                ${escapeHtml(text)}
                 <div class="msg-time">${timeStr} 🕒</div>
               </div>
             </div>
@@ -405,6 +417,9 @@
         });
 
         refreshBtn.addEventListener('click', () => loadMessages(convId));
+        document.getElementById('btn-back-to-list').addEventListener('click', () => {
+          if (history.state?.chat) history.back(); else closeConversation();
+        });
 
         toggleClientBtn.addEventListener('click', () => {
           const isCollapsed = clientDetailPanel.classList.contains('collapsed');
@@ -423,8 +438,20 @@
         await loadClientSummaryPanel(convId, true);
         startPolling();
 
-        setTimeout(() => input.focus(), 100);
+        if (!phoneScreen.matches) setTimeout(() => input.focus(), 100);
       }
+
+      /** Phones show the list or one chat: this goes back to the list. */
+      function closeConversation() {
+        currentConvId = null;
+        chatLayoutContainer.classList.remove('is-chat-open', 'has-right-panel');
+        clientDetailPanel.classList.add('collapsed');
+        loadConversations(convSearchEl.value);
+      }
+
+      window.addEventListener('popstate', () => {
+        if (phoneScreen.matches && currentConvId) closeConversation();
+      });
 
       async function loadClientSummaryPanel(convId, autoOpenIfClient = false) {
         try {
@@ -433,7 +460,7 @@
           });
           const data = await r.json();
 
-          if (autoOpenIfClient && data.has_client) {
+          if (autoOpenIfClient && data.has_client && !phoneScreen.matches) {
             clientDetailPanel.classList.remove('collapsed');
             chatLayoutContainer.classList.add('has-right-panel');
           }
@@ -446,7 +473,7 @@
               </div>
               <div style="text-align: center; padding: 1rem 0;">
                 <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                  El número <strong>${data.phone || ''}</strong> no está guardado como cliente registrado.
+                  El número <strong>${escapeHtml(data.phone)}</strong> no está guardado como cliente registrado.
                 </p>
                 <button id="btn-quick-create-client" class="btn btn-primary btn-sm" type="button" style="margin-top: 0.75rem;">
                   + Registrar como Cliente
@@ -474,11 +501,11 @@
               </div>
 
               <div class="client-profile-card">
-                <div class="client-avatar-large">${initial}</div>
-                <h4 class="client-profile-name">${c.full_name}</h4>
-                <div class="client-profile-sub">${c.phone || 'Sin teléfono'}</div>
-                ${c.email ? `<div class="client-profile-sub">${c.email}</div>` : ''}
-                ${c.id_number ? `<div class="client-profile-sub">DNI: ${c.id_number}</div>` : ''}
+                <div class="client-avatar-large">${escapeHtml(initial)}</div>
+                <h4 class="client-profile-name">${escapeHtml(c.full_name)}</h4>
+                <div class="client-profile-sub">${escapeHtml(c.phone || 'Sin teléfono')}</div>
+                ${c.email ? `<div class="client-profile-sub">${escapeHtml(c.email)}</div>` : ''}
+                ${c.id_number ? `<div class="client-profile-sub">DNI: ${escapeHtml(c.id_number)}</div>` : ''}
               </div>
 
               <div class="stats-grid">
@@ -558,8 +585,8 @@
             return `
               <div class="msg-bubble-wrap ${isOut ? 'outbound' : 'inbound'}">
                 <div class="msg-bubble">
-                  ${m.body || ''}
-                  ${m.media_url ? `<img src="${m.media_url}" class="msg-media-img" alt="Media" />` : ''}
+                  ${escapeHtml(m.body)}
+                  ${m.media_url ? `<img src="${escapeHtml(m.media_url)}" class="msg-media-img" alt="Media" />` : ''}
                   <div class="msg-time">${timeStr} ${isOut ? '✓' : ''}</div>
                 </div>
               </div>
@@ -631,9 +658,9 @@
         }
 
         clientPickerContainer.innerHTML = clients.map(c => `
-          <div class="client-picker-item" data-phone="${c.phone}" data-name="${c.full_name}">
+          <div class="client-picker-item" data-phone="${escapeHtml(c.phone)}" data-name="${escapeHtml(c.full_name)}">
             <div>
-              <span class="client-picker-name">${c.full_name}</span>
+              <span class="client-picker-name">${escapeHtml(c.full_name)}</span>
               <span class="client-picker-phone">${formatPhoneWithCountryCode(c.phone)}</span>
             </div>
             <button class="btn btn-secondary btn-sm" type="button" style="color: var(--success); border-color: var(--success);">Chatear</button>

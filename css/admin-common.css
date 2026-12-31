@@ -1283,3 +1283,57 @@
     flex-wrap: nowrap;
   }
 }
+
+/* ── Phones ──────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .admin-page-main { padding-block: 1rem 2rem; }
+  .page-title { margin-bottom: 0.75rem; font-size: 1.45rem; }
+  .page-subtitle { display: none; }
+
+  /* Clients: search in one line, then name, phone and three equal actions */
+  .admin-filters.is-single {
+    flex-wrap: nowrap;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .admin-filters.is-single .admin-filter-field { flex: 1; min-width: 0; }
+  .admin-filters.is-single .filter-label { display: none; }
+  .admin-filters.is-single .filter-actions { width: auto; }
+
+  .clients-list { display: grid; gap: 0.6rem; }
+  .admin-table-wrap:has(> .clients-list) { border: 0; background: none; overflow: visible; }
+
+  .clients-list .client-card { border-radius: 16px; }
+
+  .clients-list .client-card-header {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding: 0.9rem;
+  }
+
+  .clients-list .client-card-label { display: none; }
+  .clients-list .client-card-field { padding-right: 3rem; }
+  .clients-list .client-card-field:nth-child(1) .client-card-value { font-size: 1.02rem; font-weight: 700; }
+
+  .clients-list .client-card-field:nth-child(3) {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+  }
+
+  .clients-list .client-card-actions { margin-top: 0.65rem; }
+  .clients-list .client-card-actions .btn { flex: 1; padding-inline: 0.4rem; min-height: 40px; }
+
+  .clients-list .client-card-toggle {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.4rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+}

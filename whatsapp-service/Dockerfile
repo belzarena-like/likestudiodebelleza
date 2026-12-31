@@ -1,11 +1,11 @@
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 
 WORKDIR /app
 
 COPY whatsapp-service/package*.json ./
 RUN npm ci --omit=dev --no-audit --no-fund --loglevel=error
 
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 

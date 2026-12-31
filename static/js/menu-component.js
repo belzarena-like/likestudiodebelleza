@@ -74,6 +74,12 @@
           ],
         },
       ],
+      // Quick access on phones, always at the bottom of the screen.
+      tabs: [
+        { label: 'Agenda', href: 'booking-draft.html', icon: 'calendar' },
+        { label: 'Clientes', href: 'clients.html', icon: 'users' },
+        { label: 'Chat', href: 'whatsapp-chat.html', icon: 'chat' },
+      ],
       footer: [
         { label: 'Web pública', href: '../index.html', icon: 'globe' },
         { label: 'Cerrar sesión', href: '#', icon: 'logout', action: 'logout' },
@@ -107,6 +113,12 @@
       : links(group.items)));
     const footer = menu.footer ? `<div class="menu-footer">${links(menu.footer)}</div>` : '';
 
+    const tabs = menu.tabs ? `
+      <nav class="tabbar" aria-label="Accesos rápidos">
+        ${links(menu.tabs)}
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">${icon('menu', menu.root)}Menú</button>
+      </nav>` : '';
+
     header.innerHTML = `
       <a class="brand" href="index.html">
         <img class="brand-logo" src="${menu.root}assets/imgs/logo.png" alt="" />
@@ -115,7 +127,7 @@
       <button class="menu-toggle btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="site-menu">
         ${icon('menu', menu.root)} Menú
       </button>
-      <nav class="menu" id="site-menu" aria-label="Principal">${groups.join('')}${footer}</nav>`;
+      <nav class="menu" id="site-menu" aria-label="Principal">${groups.join('')}${footer}</nav>${tabs}`;
 
     if (type === 'admin') {
       header.classList.add('is-admin');
@@ -125,15 +137,17 @@
   }
 
   function wire(header) {
-    const toggle = header.querySelector('.menu-toggle');
+    const toggles = [...header.querySelectorAll('.menu-toggle')];
     const nav = header.querySelector('.menu');
 
     function setOpen(open) {
       nav.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
+      toggles.forEach((toggle) => toggle.setAttribute('aria-expanded', String(open)));
     }
 
-    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    toggles.forEach((toggle) => {
+      toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    });
 
     nav.addEventListener('click', (event) => {
       const target = event.target.closest('a');
@@ -152,7 +166,7 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && nav.classList.contains('is-open')) {
         setOpen(false);
-        toggle.focus();
+        toggles.find((toggle) => toggle.offsetParent)?.focus();
       }
     });
   }
