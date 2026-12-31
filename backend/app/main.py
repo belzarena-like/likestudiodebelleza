@@ -28,6 +28,9 @@ if __package__:
     from .services.qr_service import QRCodeService
     from .services.email_service import EmailService
     from .services.auth_service import authenticate_user, create_access_token, verify_token
+    from .controllers.consent_template_controller import router as consent_template_router
+    from .schema_upgrades import add_missing_columns
+    from .services import consent_template_service
     from .controllers.training_controller import public_router as academy_router
     from .controllers.training_controller import router as training_router
     from .controllers.whatsapp_controller import router as whatsapp_router, public_webhook_router as whatsapp_webhook_router
@@ -40,6 +43,9 @@ else:
     from services.payment_service import PaymentService  # type: ignore
     from services.qr_service import QRCodeService  # type: ignore
     from services.auth_service import authenticate_user, create_access_token, verify_token  # type: ignore
+    from controllers.consent_template_controller import router as consent_template_router
+    from schema_upgrades import add_missing_columns  # type: ignore
+    from services import consent_template_service  # type: ignore
     from controllers.training_controller import public_router as academy_router
     from controllers.training_controller import (
         router as training_router,  # type: ignore
@@ -65,6 +71,7 @@ app.include_router(training_router)
 app.include_router(academy_router)
 app.include_router(whatsapp_router)
 app.include_router(whatsapp_webhook_router)
+app.include_router(consent_template_router)
 
 
 
@@ -79,13 +86,17 @@ def on_startup() -> None:
                     "ALTER TYPE consenttype ADD VALUE IF NOT EXISTS 'MICROPIGMENTATION_CAPILAR'"
                 )
             )
+            conn.execute(text("ALTER TYPE consenttype ADD VALUE IF NOT EXISTS 'CUSTOM'"))
             conn.execute(
                 text(
                     "ALTER TABLE services ADD COLUMN IF NOT EXISTS show_in_web BOOLEAN NOT NULL DEFAULT TRUE"
                 )
             )
+    add_missing_columns(engine)
     with SessionLocal() as db:
         crud.ensure_working_hours_defaults(db)
+        consent_template_service.seed_defaults(db)
+        consent_template_service.link_legacy_consents(db)
 
 
 def get_db():
@@ -902,6 +913,7 @@ def create_consent(payload: schemas.ConsentCreate, db: Session = Depends(get_db)
         # Log the incoming payload for debugging
         logger.info(f"Creating consent - Client: {payload.full_name}, ID: {payload.id_number}, Type: {payload.consent_type}")
         
+        consent_template_service.validate_answers(db, payload)
         client = crud.upsert_client(
             db,
             schemas.ClientCreate(
@@ -918,10 +930,10 @@ def create_consent(payload: schemas.ConsentCreate, db: Session = Depends(get_db)
         
         return consent
     except ValueError as exc:
-        logger.error(f"ValueError creating consent: {str(exc)} - Payload: {payload.dict()}")
+        logger.error(f"ValueError creating consent: {str(exc)}")
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
-        logger.error(f"Unexpected error creating consent: {str(exc)} - Payload: {payload.dict()}")
+        logger.error(f"Unexpected error creating consent: {str(exc)}")
         raise HTTPException(status_code=500, detail="Internal server error") from exc
 
 
@@ -931,6 +943,7 @@ def update_consent(
     consent_id: int, payload: schemas.ConsentCreate, db: Session = Depends(get_db)
 ):
     try:
+        consent_template_service.validate_answers(db, payload)
         updated = crud.update_consent(db, consent_id, payload)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -952,6 +965,7 @@ def admin_search_consents(
     id_number: str | None = Query(default=None),
     therapist_name: str | None = Query(default=None),
     consent_type: models.ConsentType | None = Query(default=None),
+    template_id: int | None = Query(default=None),
     signed_from: date | None = Query(default=None),
     signed_to: date | None = Query(default=None),
     limit: int = Query(default=25, ge=1, le=200),
@@ -965,6 +979,7 @@ def admin_search_consents(
         id_number=id_number,
         therapist_name=therapist_name,
         consent_type=consent_type,
+        template_id=template_id,
         signed_from=signed_from,
         signed_to=signed_to,
         limit=limit,

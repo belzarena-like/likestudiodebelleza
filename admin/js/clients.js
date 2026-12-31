@@ -257,14 +257,14 @@ class ClientsController {
             </div>
             <div class="client-card-actions">
               <button class="btn btn-secondary btn-sm" data-edit-id="${item.id}" title="Editar cliente">
-                ✏️ Editar
+                Editar
               </button>
-              <button class="btn btn-success btn-sm" data-create-payment data-client-id="${item.id}" title="Crear pago">
-                💳 Pago
+              <button class="btn btn-secondary btn-sm" data-create-payment data-client-id="${item.id}" title="Crear pago">
+                Pago
               </button>
               ${item.phone ? `
-              <a href="whatsapp-chat.html?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.full_name)}" class="btn btn-secondary btn-sm" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border-color: #10b981; text-decoration: none; display: inline-flex; align-items: center; gap: 0.2rem;" title="Chat WhatsApp">
-                💬 WhatsApp
+              <a href="whatsapp-chat.html?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.full_name)}" class="btn btn-success btn-sm" title="Chat WhatsApp">
+                WhatsApp
               </a>` : ''}
               <button class="client-card-toggle" title="Ver historial">
                 ▼
@@ -412,12 +412,6 @@ class ClientsController {
       return timeStr.slice(0, 5);
     };
 
-    const consentTypeMap = {
-      'micropigmentation': 'Micropigmentación',
-      'micropigmentation_capilar': 'Micropigmentación Capilar',
-      'aesthetic_treatment': 'Tratamiento Estético',
-      'laser': 'Láser'
-    };
 
     const nameParam = encodeURIComponent(client.full_name || '');
     const phoneParam = encodeURIComponent(client.phone || '');
@@ -470,19 +464,19 @@ class ClientsController {
     const filterEmptyMessage = '<p class="history-empty history-filter-empty" data-history-filter-empty role="status" hidden>No hay resultados para este filtro</p>';
 
     return `
-      <div class="history-section" style="border-left: 3px solid #10b981; padding-left: 0.75rem;">
+      <div class="history-section">
         <div class="history-section-header">
           <button class="history-section-toggle" type="button" aria-expanded="false" aria-controls="history-whatsapp-${client.id}">
-            <span class="history-section-title" style="color: #10b981;">
-              💬 Últimos Mensajes de WhatsApp
-              <span class="history-section-count" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">${waMessages.length}</span>
+            <span class="history-section-title">
+              Últimos Mensajes de WhatsApp
+              <span class="history-section-count">${waMessages.length}</span>
             </span>
             <span class="history-section-chevron" aria-hidden="true">⌄</span>
           </button>
           <div class="history-section-actions">
             ${client.phone ? `
-              <a href="whatsapp-chat.html?phone=${phoneParam}&name=${nameParam}" class="btn btn-secondary btn-sm" style="color: #10b981; border-color: #10b981; text-decoration: none;">
-                💬 Chat Completo →
+              <a href="whatsapp-chat.html?phone=${phoneParam}&name=${nameParam}" class="btn btn-secondary btn-sm">
+                Chat Completo →
               </a>
             ` : ''}
           </div>
@@ -491,7 +485,7 @@ class ClientsController {
         ${waMessages.length === 0 ? `
           <p class="history-empty">
             No hay mensajes registrados con este cliente. 
-            ${client.phone ? `<a href="whatsapp-chat.html?phone=${phoneParam}&name=${nameParam}" style="color: #10b981; margin-left: 0.5rem; text-decoration: underline;">Iniciar WhatsApp</a>` : ''}
+            ${client.phone ? `<a href="whatsapp-chat.html?phone=${phoneParam}&name=${nameParam}" style="color: var(--success); margin-left: 0.5rem; text-decoration: underline;">Iniciar WhatsApp</a>` : ''}
           </p>
         ` : 
           `
@@ -507,7 +501,7 @@ class ClientsController {
               <div class="history-item history-item-message" data-history-entry>
                 <div class="history-item-header">
                   <div class="history-item-title ${isOut ? 'message-outbound' : 'message-inbound'}">
-                    ${isOut ? '📤 Enviado' : '📥 Recibido'}
+                    ${isOut ? 'Enviado' : 'Recibido'}
                   </div>
                   <div class="history-item-date">${dateStr} ${timeStr}</div>
                 </div>
@@ -547,7 +541,7 @@ class ClientsController {
             <div class="history-item history-item-compact" data-history-entry>
               <div class="history-item-header">
                 <div>
-                  <div class="history-item-title">${consentTypeMap[c.consent_type] || c.consent_type}</div>
+                  <div class="history-item-title">${escapeHtml(c.template_name)}</div>
                 </div>
                 <div class="history-item-date">${formatDate(c.signed_at)}</div>
               </div>

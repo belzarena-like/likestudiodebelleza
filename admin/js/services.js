@@ -110,11 +110,11 @@ class ServicesController {
     }
 
     this.tbody.innerHTML = items.map(item => `<tr>
-      <td>${item.name}</td>
-      <td>${item.duration_minutes} min</td>
-      <td><span class="badge ${item.active ? 'badge-success' : 'badge-secondary'}">${item.active ? 'Activo' : 'Inactivo'}</span></td>
-      <td><span class="badge ${item.show_in_web ? 'badge-success' : 'badge-secondary'}">${item.show_in_web ? 'Sí' : 'No'}</span></td>
-      <td><div class="row-actions">
+      <td data-label="Servicio">${item.name}</td>
+      <td data-label="Duración">${item.duration_minutes} min</td>
+      <td data-label="Estado"><span class="badge ${item.active ? 'badge-success' : 'badge-secondary'}">${item.active ? 'Activo' : 'Inactivo'}</span></td>
+      <td data-label="Visible web"><span class="badge ${item.show_in_web ? 'badge-success' : 'badge-secondary'}">${item.show_in_web ? 'Sí' : 'No'}</span></td>
+      <td data-label="Acciones"><div class="row-actions">
         <button class="btn btn-secondary btn-sm" data-edit
           data-id="${item.id}" data-name="${item.name}"
           data-duration="${item.duration_minutes}" data-active="${item.active}"

@@ -12,6 +12,15 @@ export function formatDate(date, locale = 'es-ES') {
 }
 
 /**
+ * Local date as YYYY-MM-DD, for date inputs and the API.
+ * toISOString() converts to UTC and can give the previous day in Spain.
+ */
+export function toDateValue(date = new Date()) {
+  const pad = (number) => String(number).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/**
  * Format duration in seconds to human readable
  */
 export function formatDuration(seconds) {

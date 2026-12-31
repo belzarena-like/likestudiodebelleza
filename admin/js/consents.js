@@ -3,6 +3,9 @@
  */
 
 import { consentService } from '../../src/services/consent.service.js';
+import { consentTemplateService } from '../../src/services/consent-template.service.js';
+import { escapeHtml, formatDate } from '../../src/core/utils.js';
+import { isPlaceholderDocument } from '../../src/consents/template-schema.js';
 import { Toast } from '../../src/ui/components/toast.js';
 
 class ConsentsController {
@@ -11,13 +14,6 @@ class ConsentsController {
     this.offset = 0;
     this.lastTotal = 0;
 
-    this.KIND_MAP = {
-      micropigmentation: 'Micropigmentacion',
-      micropigmentation_capilar: 'Micropigmentacion capilar',
-      aesthetic_treatment: 'Tratamiento estetico',
-      laser: 'Depilacion laser',
-    };
-
     // DOM elements
     this.form = document.getElementById('search-form');
     this.summary = document.getElementById('summary');
@@ -25,6 +21,7 @@ class ConsentsController {
 
     this.initEventListeners();
     this.applyUrlParams();
+    this.loadTemplates();
     this.load();
   }
 
@@ -69,7 +66,7 @@ class ConsentsController {
 
   applyUrlParams() {
     const urlParams = new URLSearchParams(window.location.search);
-    ['full_name', 'id_number', 'consent_type', 'signed_from', 'signed_to'].forEach(key => {
+    ['full_name', 'id_number', 'signed_from', 'signed_to'].forEach(key => {
       const value = urlParams.get(key);
       if (value && this.form.elements[key]) {
         this.form.elements[key].value = value;
@@ -77,17 +74,16 @@ class ConsentsController {
     });
   }
 
-  resolveEditPath(item) {
-    if (item.consent_type === 'micropigmentation') return 'consent-micropigmentacion.html';
-    if (item.consent_type === 'micropigmentation_capilar') return 'consent-capilar-condiciones.html';
-    if (item.consent_type === 'aesthetic_treatment') return 'consent-estetico.html';
-    if (item.consent_type === 'laser') {
-      const area = String(item.treatment_areas || '').toLowerCase();
-      return area.startsWith('eliminacion tatuaje') 
-        ? 'consent-eliminacion-laser.html' 
-        : 'consent-laser.html';
+  async loadTemplates() {
+    try {
+      const templates = await consentTemplateService.list({ includeArchived: true });
+      const select = this.form.elements.template_id;
+      select.insertAdjacentHTML('beforeend', templates
+        .map(template => `<option value="${template.id}">${escapeHtml(template.name)}</option>`)
+        .join(''));
+    } catch (error) {
+      Toast.error('No se pudieron cargar los tipos de consentimiento');
     }
-    return null;
   }
 
   async load() {
@@ -100,7 +96,7 @@ class ConsentsController {
         offset: this.offset,
       };
 
-      ['full_name', 'id_number', 'therapist_name', 'consent_type', 'signed_from', 'signed_to'].forEach(key => {
+      ['full_name', 'id_number', 'therapist_name', 'template_id', 'signed_from', 'signed_to'].forEach(key => {
         const value = formData.get(key);
         if (value) {
           filters[key] = value;
@@ -126,26 +122,19 @@ class ConsentsController {
       return;
     }
 
-    this.tbody.innerHTML = items.map(item => {
-      const kind = this.KIND_MAP[item.consent_type] || item.consent_type;
-      const editPath = this.resolveEditPath(item);
-      const editLink = editPath
-        ? `<a class="btn btn-secondary btn-sm" href="${editPath}?consent_id=${item.id}&mode=edit" target="_blank" rel="noopener">Editar</a>`
-        : `<span class="btn btn-secondary btn-sm" style="opacity:.4">Editar</span>`;
-      
-      return `<tr>
-        <td data-label="Fecha">${item.signed_at}</td>
-        <td data-label="Cliente">${item.client_name}</td>
-        <td data-label="DNI/NIE">${item.client_id_number}</td>
-        <td data-label="Tipo">${kind}</td>
-        <td data-label="Tratamiento">${item.treatment_areas}</td>
-        <td data-label="Profesional">${item.therapist_name}</td>
+    this.tbody.innerHTML = items.map(item => `
+      <tr>
+        <td data-label="Fecha">${formatDate(`${item.signed_at}T00:00:00`)}</td>
+        <td data-label="Cliente">${escapeHtml(item.client_name)}</td>
+        <td data-label="DNI/NIE">${isPlaceholderDocument(item.client_id_number) ? '—' : escapeHtml(item.client_id_number)}</td>
+        <td data-label="Documento">${escapeHtml(item.template_name)}</td>
+        <td data-label="Tratamiento">${escapeHtml(item.treatment_areas)}</td>
+        <td data-label="Profesional">${escapeHtml(item.therapist_name)}</td>
         <td data-label="Acciones"><div class="row-actions">
-          <a class="btn btn-secondary btn-sm" href="consent-view.html?id=${item.id}" target="_blank" rel="noopener">Ver</a>
-          ${editLink}
+          <a class="btn btn-secondary btn-sm" href="consent-view.html?id=${item.id}">Ver</a>
+          <a class="btn btn-ghost btn-sm" href="consent-form.html?consent_id=${item.id}">Editar</a>
         </div></td>
-      </tr>`;
-    }).join('');
+      </tr>`).join('');
   }
 
   updateSummary(data) {

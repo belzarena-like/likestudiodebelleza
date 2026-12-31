@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firmar consentimiento | Like Studio Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin-common.css" />
+  <link rel="stylesheet" href="../css/menu-component.css" />
+  <link rel="stylesheet" href="../css/consent.css" />
+</head>
+<body>
+  <header class="sign-bar">
+    <a class="btn btn-ghost btn-sm" id="back" href="consent-selector.html">Volver</a>
+    <div class="sign-bar-status">
+      <p id="status" role="status">Cargando…</p>
+      <progress id="progress" value="0" max="1" aria-label="Datos completados"></progress>
+    </div>
+    <button class="btn btn-secondary btn-sm" id="next" type="button" disabled>Siguiente dato</button>
+    <button class="btn btn-sm" id="save" type="button" disabled>Guardar</button>
+  </header>
+
+  <main class="sign-main">
+    <div id="document"></div>
+  </main>
+
+  <script src="../static/js/app-config.js"></script>
+  <script src="../static/js/admin-auth.js"></script>
+  <script type="module" src="js/consent-form.js"></script>
+</body>
+</html>

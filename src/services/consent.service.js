@@ -21,9 +21,22 @@ export class ConsentService {
     return await apiClient.put(`/consents/${consentId}`, consentData);
   }
 
+  async uploadSignature(consentId, blob) {
+    const formData = new FormData();
+    formData.append('file', blob, 'signature.png');
+    return await apiClient.putForm(`/consents/${consentId}/signature`, formData);
+  }
+
   async getClientConsents(clientId) {
     return await apiClient.get(`/clients/${clientId}/consents`);
   }
 }
 
 export const consentService = new ConsentService();
+
+/** Stored signatures are base64, older ones may already be data URLs. */
+export function signatureUrl(consent) {
+  const path = consent.signature_image_path;
+  if (!path) return null;
+  return path.startsWith('data:') ? path : `data:${consent.signature_mime_type || 'image/png'};base64,${path}`;
+}

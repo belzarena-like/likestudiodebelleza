@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Booking | Like Studio Academy</title>
+  <title>Agenda | Like Studio Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin-common.css" />
   <link rel="stylesheet" href="../css/admin-booking.css" />
   <link rel="stylesheet" href="../css/menu-component.css" />
 </head>
 <body>
-  <!-- Menu will be automatically rendered here by the component -->
   <header class="topbar"></header>
 
-  <main class="form-wrap booking-wrap">
-    <p class="eyebrow">Agenda</p>
-    <h1>Agenda</h1>
+  <main class="admin-page-main">
+    <h1 class="page-title">Agenda</h1>
     <div class="scheduler-toolbar">
       <div class="toolbar-row">
         <div class="toolbar-group toolbar-actions">
           <button id="new-booking" class="btn btn-sm" type="button">Nueva reserva</button>
           <button id="today-btn" class="btn btn-ghost btn-sm" type="button">Hoy</button>
-          <button id="prev-btn" class="btn btn-ghost btn-sm" type="button">&#9664;</button>
-          <button id="next-btn" class="btn btn-ghost btn-sm" type="button">&#9654;</button>
+          <button id="prev-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Anterior">&#8592;</button>
+          <button id="next-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Siguiente">&#8594;</button>
           <div class="range-picker">
             <button id="range-label" class="toolbar-range btn btn-ghost btn-sm" type="button"></button>
             <input id="calendar-picker" class="calendar-picker" type="date" aria-label="Seleccionar fecha" />
@@ -42,7 +42,7 @@
         </div>
         <div class="toolbar-group toolbar-views">
           <div class="view-toggle">
-            <button class="btn btn-ghost btn-sm" type="button" data-view="day">Dia</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-view="day">Día</button>
             <button class="btn btn-ghost btn-sm is-active" type="button" data-view="week">Semana</button>
             <button class="btn btn-ghost btn-sm" type="button" data-view="month">Mes</button>
           </div>
@@ -60,7 +60,6 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
       <div class="modal-header">
         <div>
-          <p class="eyebrow">Reserva</p>
           <h2 id="booking-modal-title">Nueva reserva</h2>
         </div>
         <button id="booking-close" class="btn btn-ghost btn-sm" type="button">Cerrar</button>
@@ -133,7 +132,6 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="client-modal-title">
       <div class="modal-header">
         <div>
-          <p class="eyebrow">Cliente</p>
           <h2 id="client-modal-title">Nuevo cliente</h2>
         </div>
         <button id="client-close" class="btn btn-ghost btn-sm" type="button">Cerrar</button>
@@ -167,7 +165,6 @@
   <script src="../static/js/admin-auth.js"></script>
   <script src="../static/js/admin-api.js"></script>
   <script src="../static/js/admin-widgets.js"></script>
-  <script src="../static/js/site.js"></script>
   <script src="../static/js/menu-component.js"></script>
   <script>
     const agendaContainer = document.getElementById('agenda-container');

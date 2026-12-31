@@ -1,3 +1,5 @@
+> Historical: these consent forms were replaced. See [CONSENT_TEMPLATES.md](CONSENT_TEMPLATES.md).
+
 # Consent Save Issues - Fixes Applied
 
 ## Issues Found

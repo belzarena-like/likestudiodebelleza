@@ -1,0 +1,15 @@
+# Only the backend and the WhatsApp service go into the image.
+*
+!backend
+!whatsapp-service
+
+# Local data and leftovers: never ship them.
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/*.db
+**/*.csv
+**/*.tar
+backend/tests
+backend/.env copy.example
+whatsapp-service/auth_sessions/*

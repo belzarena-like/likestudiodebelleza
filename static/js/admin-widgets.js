@@ -107,65 +107,8 @@ window.LikeStudioWidgets = window.LikeStudioWidgets || {};
 
   /* ── Custom styled autocomplete (replaces native datalist) ─────────── */
 
-  const AUTOCOMPLETE_STYLE_ID = 'likestudio-autocomplete-styles';
-
-  function injectAutocompleteStyles() {
-    if (document.getElementById(AUTOCOMPLETE_STYLE_ID)) return;
-    const style = document.createElement('style');
-    style.id = AUTOCOMPLETE_STYLE_ID;
-    style.textContent = `
-      .ls-autocomplete-wrap { position: relative; display: block; }
-      .ls-autocomplete-dropdown {
-        position: absolute;
-        top: calc(100% + 4px);
-        left: 0;
-        right: 0;
-        z-index: 9999;
-        background: #111827;
-        border: 1px solid #1e2a3a;
-        border-radius: 10px;
-        box-shadow: 0 12px 32px rgba(0,0,0,0.55);
-        max-height: 240px;
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: #2a354a #111827;
-      }
-      .ls-autocomplete-dropdown::-webkit-scrollbar { width: 6px; }
-      .ls-autocomplete-dropdown::-webkit-scrollbar-track { background: #111827; border-radius: 10px; }
-      .ls-autocomplete-dropdown::-webkit-scrollbar-thumb { background: #2a354a; border-radius: 10px; }
-      .ls-autocomplete-dropdown::-webkit-scrollbar-thumb:hover { background: #3a4a60; }
-      .ls-autocomplete-item {
-        padding: 0.6rem 0.9rem;
-        cursor: pointer;
-        font-size: 0.875rem;
-        color: #e7edf8;
-        display: flex;
-        flex-direction: column;
-        gap: 0.1rem;
-        border-bottom: 1px solid rgba(30,42,58,0.5);
-        transition: background 0.1s;
-      }
-      .ls-autocomplete-item:last-child { border-bottom: none; }
-      .ls-autocomplete-item:hover,
-      .ls-autocomplete-item.is-active {
-        background: rgba(124,106,247,0.12);
-        color: #fff;
-      }
-      .ls-autocomplete-item-name { font-weight: 600; }
-      .ls-autocomplete-item-sub { font-size: 0.78rem; color: #8a96b0; }
-      .ls-autocomplete-empty {
-        padding: 0.75rem 0.9rem;
-        font-size: 0.85rem;
-        color: #6b7a99;
-        text-align: center;
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
   widgets.attachClientAutocomplete = function (input, options) {
     if (!input) return;
-    injectAutocompleteStyles();
 
     const opts = options || {};
     const minChars = Number.isFinite(opts.minChars) ? opts.minChars : 2;

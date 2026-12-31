@@ -3,6 +3,7 @@
  * Creates its own modal HTML - no need to add to each page
  */
 
+import { toDateValue } from '../../core/utils.js';
 import { PaymentService } from '../../services/payment.service.js';
 import { serviceService } from '../../services/service.service.js';
 import { clientService } from '../../services/client.service.js';
@@ -49,7 +50,7 @@ export class PagoModal {
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pago-modal-title">
         <div class="modal-header">
           <h2 class="modal-title" id="pago-modal-title">Nuevo pago</h2>
-          <button type="button" class="btn btn-secondary btn-sm" data-pago-close>✕ Cerrar</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-pago-close>Cerrar</button>
         </div>
         <form id="pago-form" class="form-grid">
           <input type="hidden" id="pago-id" />
@@ -116,7 +117,7 @@ export class PagoModal {
               <label for="pago-split-count">Dividir en:</label>
               <input type="number" id="pago-split-count" min="2" max="12" value="3" style="width: 80px;" />
               <span>partes iguales</span>
-              <button type="button" id="pago-auto-split" class="btn btn-secondary btn-sm">✨ Auto-dividir</button>
+              <button type="button" id="pago-auto-split" class="btn btn-secondary btn-sm">Auto-dividir</button>
             </div>
             <div id="pago-split-parts-container"></div>
             <button type="button" id="pago-add-split-part" class="btn btn-secondary btn-sm">+ Añadir Parte</button>
@@ -293,7 +294,7 @@ export class PagoModal {
         
         // Set values
         partRow.querySelector('.split-amount').value = partAmount.toFixed(2);
-        partRow.querySelector('.split-date').value = partDate.toISOString().split('T')[0];
+        partRow.querySelector('.split-date').value = toDateValue(partDate);
         partRow.querySelector('.split-method').value = paymentMethod;
         partRow.querySelector('.split-description').value = `Parte ${i + 1} de ${splitCount}`;
       }
@@ -366,11 +367,11 @@ export class PagoModal {
     
     if (diff > 0.01) {
       validationSpan.textContent = `⚠ Difference: €${diff.toFixed(2)}`;
-      validationSpan.style.color = '#ef4444';
+      validationSpan.style.color = 'var(--danger)';
       return false;
     } else {
-      validationSpan.textContent = '✓ Amounts match';
-      validationSpan.style.color = '#10b981';
+      validationSpan.textContent = '✓ Los importes cuadran';
+      validationSpan.style.color = 'var(--success)';
       return true;
     }
   }
@@ -500,7 +501,7 @@ export class PagoModal {
       document.getElementById('pago-amount').value = prefill.amount;
     }
     
-    document.getElementById('pago-date').value = prefill.payment_date || new Date().toISOString().split('T')[0];
+    document.getElementById('pago-date').value = prefill.payment_date || toDateValue();
     document.getElementById('pago-type').value = prefill.payment_type || 'income';
     document.getElementById('pago-method').value = prefill.payment_method || 'CASH';
     document.getElementById('pago-description').value = prefill.description || 'Pago por servicio';

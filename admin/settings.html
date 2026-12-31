@@ -7,44 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/components.css" />
   <link rel="stylesheet" href="../css/admin-common.css" />
   <link rel="stylesheet" href="../css/menu-component.css" />
-  <style>
-    .settings-section { margin-bottom: 2rem; padding: 1.5rem; background: var(--bg-card, #111827); border-radius: 8px; }
-    .settings-section h2 { margin-top: 0; margin-bottom: 1rem; font-size: 1.25rem; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
-    .form-group input, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid var(--border, #1e2a3a); border-radius: 6px;  color: var(--text-primary, #e7edf8); }
-    .form-group input:focus { outline: none; border-color: var(--accent, #7c6af7); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .toggle-group { display: flex; align-items: center; gap: 0.5rem; }
-    .toggle-group input[type="checkbox"] { width: auto; }
-    .help-text { font-size: 0.875rem; color: var(--text-secondary, #8a96b0); margin-top: 0.25rem; }
-    .help-box { background: #1a2235; padding: 1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.875rem; }
-    .help-box h4 { margin: 0 0 0.5rem; color: var(--accent, #7c6af7); }
-    .help-box ol { margin: 0; padding-left: 1.25rem; }
-    .help-box li { margin-bottom: 0.5rem; color: var(--text-secondary, #8a96b0); }
-    .test-result { padding: 1rem; border-radius: 6px; margin-top: 1rem; }
-    .test-result.success { background: rgba(52, 211, 153, 0.1); border: 1px solid #34d399; color: #34d399; }
-    .test-result.error { background: rgba(248, 113, 113, 0.1); border: 1px solid #f87171; color: #f87171; }
-    .btn-test { margin-left: 0.5rem; }
-  </style>
+  <link rel="stylesheet" href="../css/admin-settings.css" />
 </head>
 <body>
-  <!-- Menu will be automatically rendered here by the component -->
   <header class="topbar"></header>
 
   <main class="admin-page-main narrow">
-    <p class="page-eyebrow">Panel Admin</p>
     <h1 class="page-title">Configuración</h1>
 
     <div class="settings-section">
-      <h2>📧 Configuración de Correo Electrónico (Gmail)</h2>
+      <h2>Configuración de Correo Electrónico (Gmail)</h2>
       <p class="page-subtitle">Configura el servidor SMTP para enviar correos de confirmación de citas.</p>
       
       <div class="help-box">
-        <h4>🔑 Cómo obtener la contraseña de aplicación de Gmail:</h4>
+        <h4>Cómo obtener la contraseña de aplicación de Gmail:</h4>
         <ol>
           <li>Ve a <strong>Mi Cuenta Google</strong> → Seguridad</li>
           <li>Activa la <strong>Verificación en 2 pasos</strong> (obligatorio)</li>
@@ -108,10 +88,10 @@
 
     <!-- WhatsApp Settings Section -->
     <div class="settings-section">
-      <h2>📱 Conexión WhatsApp (Baileys Service)</h2>
+      <h2>Conexión WhatsApp (Baileys Service)</h2>
       <p class="page-subtitle">Escanea el código QR con tu WhatsApp móvil para conectar el sistema de mensajes y automatizaciones.</p>
       
-      <div id="wa-connection-card" class="help-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; background: var(--bg-card-hover, #161f30); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
+      <div id="wa-connection-card" class="help-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; background: var(--bg-card-hover); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
         
         <!-- Status Indicator -->
         <div style="margin-bottom: 1.5rem;">
@@ -124,22 +104,22 @@
         <div id="wa-qr-container" style="display: none; flex-direction: column; align-items: center; background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); margin-bottom: 1.5rem;">
           <img id="wa-qr-img" src="" alt="Código QR WhatsApp" style="width: 260px; height: 260px; display: block;" />
           <p style="color: #1e293b; font-weight: 600; margin-top: 1rem; margin-bottom: 0; font-size: 0.95rem;">
-            📱 Abre WhatsApp en tu teléfono → Dispositivos vinculados → Vincular dispositivo
+            Abre WhatsApp en tu teléfono → Dispositivos vinculados → Vincular dispositivo
           </p>
         </div>
 
         <!-- Connected Info Container -->
         <div id="wa-connected-container" style="display: none; text-align: center; margin-bottom: 1.5rem;">
           <div style="font-size: 3rem; margin-bottom: 0.5rem;">✅</div>
-          <h3 style="margin: 0; color: #34d399; font-size: 1.3rem;">¡WhatsApp Conectado Exitosamente!</h3>
+          <h3 style="margin: 0; color: var(--success); font-size: 1.3rem;">¡WhatsApp Conectado Exitosamente!</h3>
           <p id="wa-user-info" style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 1rem;"></p>
         </div>
 
         <!-- Action Buttons -->
         <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem;">
-          <button id="wa-connect-btn" class="btn btn-primary" type="button">⚡ Generar / Obtener QR</button>
-          <button id="wa-check-btn" class="btn btn-secondary" type="button">🔄 Actualizar Estado</button>
-          <button id="wa-disconnect-btn" class="btn btn-secondary" type="button" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border-color: #ef4444;">🚪 Desconectar WhatsApp</button>
+          <button id="wa-connect-btn" class="btn btn-primary" type="button">Generar / Obtener QR</button>
+          <button id="wa-check-btn" class="btn btn-secondary" type="button">Actualizar Estado</button>
+          <button id="wa-disconnect-btn" class="btn btn-secondary" type="button" style="background: rgba(239, 68, 68, 0.2); color: var(--danger); border-color: var(--danger);">🚪 Desconectar WhatsApp</button>
         </div>
 
       </div>
@@ -149,7 +129,6 @@
   <script src="../static/js/app-config.js"></script>
   <script src="../static/js/admin-auth.js"></script>
   <script src="../static/js/admin-api.js"></script>
-  <script src="../static/js/site.js"></script>
   <script src="../static/js/menu-component.js"></script>
   <script>
     (function() {
@@ -268,7 +247,7 @@
             stopQrPolling();
             waStatusPill.textContent = '🟢 Conectado';
             waStatusPill.style.background = 'rgba(52, 211, 153, 0.2)';
-            waStatusPill.style.color = '#34d399';
+            waStatusPill.style.color = 'var(--success)';
             waQrContainer.style.display = 'none';
             waConnectedContainer.style.display = 'block';
 
@@ -281,7 +260,7 @@
           } else if (data.qr || data.qrUrl) {
             waStatusPill.textContent = '🟡 Esperando escaneo de QR';
             waStatusPill.style.background = 'rgba(251, 191, 36, 0.2)';
-            waStatusPill.style.color = '#fbbf24';
+            waStatusPill.style.color = 'var(--warning)';
             waConnectedContainer.style.display = 'none';
             waQrContainer.style.display = 'flex';
             if (data.qrUrl) {
@@ -290,14 +269,14 @@
           } else {
             waStatusPill.textContent = '🔴 Desconectado / Sin sesión';
             waStatusPill.style.background = 'rgba(248, 113, 113, 0.2)';
-            waStatusPill.style.color = '#f87171';
+            waStatusPill.style.color = 'var(--danger)';
             waConnectedContainer.style.display = 'none';
             waQrContainer.style.display = 'none';
           }
         } catch (e) {
           waStatusPill.textContent = '⚠️ Microservicio WhatsApp no responde';
           waStatusPill.style.background = 'rgba(248, 113, 113, 0.2)';
-          waStatusPill.style.color = '#f87171';
+          waStatusPill.style.color = 'var(--danger)';
           waConnectedContainer.style.display = 'none';
           waQrContainer.style.display = 'none';
         }
@@ -322,7 +301,7 @@
             waQrImg.src = data.qrUrl;
             waStatusPill.textContent = '🟡 Escanea el QR con WhatsApp';
             waStatusPill.style.background = 'rgba(251, 191, 36, 0.2)';
-            waStatusPill.style.color = '#fbbf24';
+            waStatusPill.style.color = 'var(--warning)';
             
             startQrPolling();
           } else {

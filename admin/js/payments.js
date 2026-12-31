@@ -1,3 +1,4 @@
+import { toDateValue } from '../../src/core/utils.js';
 import { PaymentService } from '../../src/services/payment.service.js';
 import { serviceService } from '../../src/services/service.service.js';
 import { clientService } from '../../src/services/client.service.js';
@@ -57,10 +58,10 @@ class PaymentsController {
     const endDateInput = document.getElementById('end-date');
     
     if (startDateInput) {
-      startDateInput.value = firstDay.toISOString().split('T')[0];
+      startDateInput.value = toDateValue(firstDay);
     }
     if (endDateInput) {
-      endDateInput.value = lastDay.toISOString().split('T')[0];
+      endDateInput.value = toDateValue(lastDay);
     }
   }
   
@@ -247,13 +248,13 @@ class PaymentsController {
     
     // Status badge for child payment
     const statusBadge = part.is_tentative 
-      ? '<span class="badge badge-warning">⏳ Pendiente</span>'
+      ? '<span class="badge badge-warning">Pendiente</span>'
       : '<span class="badge badge-success">✓ Recibido</span>';
     
     // Action button for tentative child payments
     const actionButton = part.is_tentative
       ? `<button class="btn btn-sm btn-success" data-confirm-child="${part.id}">Confirmar</button>`
-      : '<span style="color: #10b981;">✓</span>';
+      : '<span style="color: var(--success);">✓</span>';
     
     row.innerHTML = `
       <td style="padding-left: 2rem;">├─ ${new Date(part.payment_date).toLocaleDateString('es-ES')}</td>
@@ -549,8 +550,8 @@ class PaymentsController {
       const endDate = endDateInput?.value || '';
       
       // Use default dates if not specified
-      const start = startDate || new Date().toISOString().split('T')[0];
-      const end = endDate || new Date().toISOString().split('T')[0];
+      const start = startDate || toDateValue();
+      const end = endDate || toDateValue();
       
       console.log('Fetching chart data for:', start, 'to', end);
       const chartData = await PaymentService.getChartData(start, end);
@@ -987,7 +988,7 @@ class PaymentsController {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `pagos_${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `pagos_${toDateValue()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1030,8 +1031,8 @@ class PaymentsController {
       const lastDay = new Date(year, month, 0);
       
       // Set date inputs
-      document.getElementById('start-date').value = firstDay.toISOString().split('T')[0];
-      document.getElementById('end-date').value = lastDay.toISOString().split('T')[0];
+      document.getElementById('start-date').value = toDateValue(firstDay);
+      document.getElementById('end-date').value = toDateValue(lastDay);
     }
     
     // Trigger search with new dates

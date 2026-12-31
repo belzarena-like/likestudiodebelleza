@@ -1,6 +1,5 @@
 (function () {
   var AUTH_KEY = "likestudio_admin_auth_v3";
-  var AUTH_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
   
   // Wait for app-config to load
   function getApiBase() {
@@ -63,25 +62,24 @@
   function createOverlay() {
     var overlay = document.createElement("div");
     overlay.id = "admin-auth-overlay";
-    overlay.style.position = "fixed";
-    overlay.style.inset = "0";
-    overlay.style.zIndex = "9999";
-    overlay.style.display = "grid";
-    overlay.style.placeItems = "center";
-    overlay.style.background = "rgba(7,10,15,0.9)";
+    overlay.className = "auth-overlay";
     overlay.innerHTML =
-      '<div style="width:min(420px, calc(100% - 2rem)); background:#141922; border:1px solid #283143; border-radius:14px; padding:18px; color:#edf1f7; box-shadow:0 20px 50px rgba(0,0,0,.45);">' +
-      '<h2 style="margin:0 0 8px; font-size:1.2rem;">Acceso Admin</h2>' +
-      '<p style="margin:0 0 12px; color:#a5b0c0;">Introduce usuario y contrasena del estudio.</p>' +
-      '<form id="admin-auth-form" style="display:grid; gap:10px;">' +
-      '<input id="admin-user" autocomplete="username" placeholder="Usuario" style="padding:10px 12px; border-radius:10px; border:1px solid #2f3a4f; background:#0e131b; color:#edf1f7;" required />' +
-      '<input id="admin-pass" type="password" autocomplete="current-password" placeholder="Contrasena" style="padding:10px 12px; border-radius:10px; border:1px solid #2f3a4f; background:#0e131b; color:#edf1f7;" required />' +
-      '<button type="submit" style="padding:10px 12px; border:0; border-radius:999px; background:linear-gradient(135deg,#ff365f,#c71f45); color:#fff; font-weight:700; cursor:pointer;">Entrar</button>' +
-      '<p id="admin-auth-error" style="margin:2px 0 0; color:#ff8ca3; min-height:20px;"></p>' +
+      '<div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="admin-auth-title">' +
+      '<img class="brand-logo" src="../assets/imgs/logo.png" alt="" />' +
+      '<h2 id="admin-auth-title">Panel de Like Studio</h2>' +
+      '<form id="admin-auth-form">' +
+      '<div><label for="admin-user">Usuario</label>' +
+      '<input id="admin-user" autocomplete="username" autocapitalize="none" required /></div>' +
+      '<div><label for="admin-pass">Contraseña</label>' +
+      '<input id="admin-pass" type="password" autocomplete="current-password" required /></div>' +
+      '<button class="btn btn-full" type="submit">Entrar</button>' +
+      '<p id="admin-auth-error" class="form-message error" role="alert"></p>' +
       "</form>" +
       "</div>";
     return overlay;
   }
+
+  var openedLoggedOut = !isAuthenticated();
 
   function mountAuthGate() {
     if (isAuthenticated()) return;
@@ -106,8 +104,7 @@
       // Disable button during request
       var button = form.querySelector("button");
       button.disabled = true;
-      button.style.opacity = "0.6";
-      error.textContent = "Autenticando...";
+      error.textContent = "";
 
       // Send login request to backend
       fetch(getApiBase() + "/admin/login", {
@@ -130,13 +127,14 @@
       .then(function(data) {
         // Store token and expiry
         writeSession(data.access_token, data.expires_in);
-        error.textContent = "";
         overlay.remove();
+        // The page tried to load without a session: load it again. When the
+        // session expired halfway, stay put so nothing typed is lost.
+        if (openedLoggedOut) window.location.reload();
       })
       .catch(function(err) {
-        error.textContent = "Credenciales incorrectas o error de conexion.";
+        error.textContent = "Usuario o contraseña incorrectos, o no hay conexión.";
         button.disabled = false;
-        button.style.opacity = "1";
       });
     });
   }

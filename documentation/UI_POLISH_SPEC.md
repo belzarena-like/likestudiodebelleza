@@ -22,8 +22,23 @@ Improve consistency and usability across the public site and admin without repla
 
 ## Acceptance criteria
 
-- Shared styles apply through the existing `site.css` and `admin-common.css` imports.
+- Shared styles come from `tokens.css` and `components.css`, loaded first on every page.
 - Public and admin accent colors remain distinct.
 - Keyboard focus remains visible and reduced-motion preferences are respected.
 - Filters work independently per section and month groups hide when no matching sessions remain.
 - JavaScript syntax, CSS diagnostics, and whitespace checks pass.
+
+## Stylesheets
+
+| File | Contents |
+| --- | --- |
+| `css/tokens.css` | Colours, sizes, fonts. The only place to change them. |
+| `css/components.css` | Buttons, inputs, cards, badges, modals, messages. |
+| `css/menu-component.css` | Public top bar and admin sidebar. |
+| `css/site.css` | Public pages. |
+| `css/admin-common.css` | Admin layout, filters, tables. |
+| `css/consent.css` | Consent documents and their pages. |
+| Other `css/admin-*.css` | One admin page each. |
+
+Public order: tokens, components, menu-component, site. Admin order: tokens, components, admin-common, menu-component, page file.
+Menu entries are defined once, in `static/js/menu-component.js`. Icons are in `assets/icons.svg`.

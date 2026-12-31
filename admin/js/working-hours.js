@@ -77,13 +77,13 @@ class WorkingHoursController {
       row.dataset.weekday = weekday;
       
       row.innerHTML = `
-        <td>${label}</td>
-        <td><select data-open-select>
+        <td data-label="Día">${label}</td>
+        <td data-label="Estado"><select data-open-select>
           <option value="true">Abierto</option>
           <option value="false">Cerrado</option>
         </select></td>
-        <td><input data-start type="time" step="900" value="${this.toTimeInput(entry.start_time)}" ${!isOpen ? 'disabled' : ''} /></td>
-        <td><input data-end type="time" step="900" value="${this.toTimeInput(entry.end_time)}" ${!isOpen ? 'disabled' : ''} /></td>
+        <td data-label="Desde"><input data-start type="time" step="900" value="${this.toTimeInput(entry.start_time)}" ${!isOpen ? 'disabled' : ''} /></td>
+        <td data-label="Hasta"><input data-end type="time" step="900" value="${this.toTimeInput(entry.end_time)}" ${!isOpen ? 'disabled' : ''} /></td>
       `;
       
       row.querySelector('[data-open-select]').value = isOpen ? 'true' : 'false';

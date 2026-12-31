@@ -1,3 +1,5 @@
+> Historical: these consent forms were replaced. See [CONSENT_TEMPLATES.md](CONSENT_TEMPLATES.md).
+
 # ConsentService Test Suite
 
 ## Overview

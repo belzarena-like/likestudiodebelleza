@@ -1,5 +1,7 @@
+import re
 from datetime import date, datetime, time
 from enum import Enum
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator, ConfigDict
 
@@ -337,13 +339,15 @@ class ConsentCreate(BaseModel):
     medical_conditions: str | None = None
     personalized_risks: str | None = None
     case_particularities: str | None = None
-    acceptance_points: list[str] = Field(min_length=1)
+    acceptance_points: list[str] = Field(default_factory=list)
     photos_allowed: bool = False
     therapist_name: str = Field(min_length=2, max_length=180)
     signature_text: str = Field(min_length=2, max_length=220)
     signed_at: date
     signature_image_path: str | None = Field(default=None, max_length=500)
     signature_mime_type: str | None = Field(default=None, max_length=10)
+    template_version_id: int | None = None
+    form_data: dict[str, Any] | None = None
 
 
 class ConsentRead(BaseModel):
@@ -362,6 +366,7 @@ class ConsentRead(BaseModel):
     signature_mime_type: str | None = None
     signed_at: date
     created_at: datetime
+    template_name: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -381,6 +386,7 @@ class ConsentAdminRead(BaseModel):
     therapist_name: str
     signed_at: date
     created_at: datetime
+    template_name: str | None = None
 
 
 class ConsentSearchResponse(BaseModel):
@@ -410,6 +416,111 @@ class ConsentAdminDetailRead(BaseModel):
     signature_mime_type: str | None = None
     signed_at: date
     created_at: datetime
+    form_data: dict[str, Any]
+    document: "ConsentDocumentRead"
+
+
+PLACEHOLDER_RE = re.compile(r"\{\{\s*([a-z][a-z0-9_]*)\s*\}\}")
+
+
+class ConsentTemplateOption(BaseModel):
+    value: str = Field(min_length=1, max_length=120)
+    label: str = Field(min_length=1, max_length=120)
+
+
+class ConsentTemplateField(BaseModel):
+    key: str = Field(pattern=r"^[a-z][a-z0-9_]{0,59}$")
+    label: str = Field(min_length=1, max_length=200)
+    type: Literal[
+        "text",
+        "textarea",
+        "number",
+        "date",
+        "email",
+        "tel",
+        "select",
+        "multiselect",
+        "service",
+    ] = "text"
+    required: bool = False
+    placeholder: str | None = Field(default=None, max_length=200)
+    options: list[ConsentTemplateOption] = Field(default_factory=list)
+
+
+class ConsentTemplateBlock(BaseModel):
+    type: Literal["heading", "paragraph", "list", "fields", "check"]
+    text: str | None = None
+    ordered: bool = False
+    items: list[str] = Field(default_factory=list)
+    keys: list[str] = Field(default_factory=list)
+    key: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_]{0,59}$")
+    required: bool = False
+
+
+class ConsentTemplateContent(BaseModel):
+    title: str = Field(min_length=2, max_length=250)
+    intro: str | None = None
+    fields: list[ConsentTemplateField]
+    blocks: list[ConsentTemplateBlock] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_references(self):
+        """Every placeholder must point to a field, and keys must be unique."""
+        field_keys = [field.key for field in self.fields]
+        check_keys = [b.key for b in self.blocks if b.type == "check"]
+        if None in check_keys:
+            raise ValueError("Cada casilla necesita una clave")
+        all_keys = field_keys + check_keys
+        if len(all_keys) != len(set(all_keys)):
+            raise ValueError("Hay campos o casillas con la misma clave")
+        known = set(field_keys) | {"signed_at", "therapist_name"}
+        for block in self.blocks:
+            texts = [block.text or "", *block.items]
+            used = set(block.keys if block.type == "fields" else [])
+            for text in texts:
+                used.update(PLACEHOLDER_RE.findall(text))
+            unknown = used - known
+            if unknown:
+                raise ValueError(f"Campo sin definir: {', '.join(sorted(unknown))}")
+        return self
+
+
+class ConsentTemplateWrite(BaseModel):
+    name: str = Field(min_length=2, max_length=180)
+    description: str | None = Field(default=None, max_length=300)
+    content: ConsentTemplateContent
+
+
+class ConsentTemplateStatusUpdate(BaseModel):
+    is_active: bool
+
+
+class ConsentTemplateSummary(BaseModel):
+    id: int
+    slug: str
+    name: str
+    description: str | None
+    consent_type: ConsentType
+    is_builtin: bool
+    is_active: bool
+    version: int
+    consent_count: int
+    updated_at: datetime
+
+
+class ConsentTemplateRead(ConsentTemplateSummary):
+    version_id: int
+    content: dict[str, Any]
+
+
+class ConsentDocumentRead(BaseModel):
+    """The exact text a consent was signed with."""
+
+    template_id: int
+    version_id: int
+    name: str
+    version: int
+    content: dict[str, Any]
 
 
 class AdminClientPrefillRead(BaseModel):

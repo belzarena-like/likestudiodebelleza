@@ -7,123 +7,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/components.css" />
   <link rel="stylesheet" href="../css/admin-common.css" />
   <link rel="stylesheet" href="../css/menu-component.css" />
-  <style>
-    .automations-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
-    }
-    .rule-card {
-      background: var(--bg-card, #111827);
-      border: 1px solid var(--border, #1e2a3a);
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .rule-card:hover {
-      border-color: var(--accent, #7c6af7);
-      transform: translateY(-2px);
-    }
-    .rule-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.75rem;
-    }
-    .rule-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 0;
-      color: #fff;
-    }
-    .rule-status {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 12px;
-    }
-    .rule-status.active {
-      background: rgba(52, 211, 153, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.3);
-    }
-    .rule-status.inactive {
-      background: rgba(148, 163, 184, 0.15);
-      color: #94a3b8;
-    }
-    .rule-body {
-      font-size: 0.9rem;
-      color: var(--text-secondary, #8a96b0);
-      margin-bottom: 1rem;
-    }
-    .rule-tag {
-      display: inline-block;
-      background: rgba(124, 106, 247, 0.15);
-      color: var(--accent, #7c6af7);
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    .rule-actions {
-      display: flex;
-      gap: 0.5rem;
-      border-top: 1px solid var(--border, #1e2a3a);
-      padding-top: 0.75rem;
-    }
-
-    /* Reminders Banner */
-    .reminders-card {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(79, 70, 229, 0.05));
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .reminders-info h2 {
-      margin: 0 0 0.25rem 0;
-      font-size: 1.25rem;
-      color: #fff;
-    }
-    .reminders-info p {
-      margin: 0;
-      color: var(--text-secondary, #8a96b0);
-    }
-  </style>
+  <link rel="stylesheet" href="../css/admin-whatsapp-automations.css" />
 </head>
 <body>
   <header class="topbar"></header>
 
   <main class="admin-page-main">
-    <p class="page-eyebrow">Panel Admin</p>
-    <h1 class="page-title">🤖 Automatizaciones de WhatsApp</h1>
+    <h1 class="page-title">Automatizaciones de WhatsApp</h1>
     <p class="page-subtitle">Configura respuestas automáticas por palabras clave y envío de recordatorios de citas por WhatsApp.</p>
 
     <!-- Reminders Section Banner -->
     <div class="reminders-card">
       <div class="reminders-info">
-        <h2>📅 Recordatorio Automático de Sesiones / Citas</h2>
+        <h2>Recordatorio Automático de Sesiones / Citas</h2>
         <p>Envía mensajes de recordatorio por WhatsApp a los clientes con citas agendadas.</p>
       </div>
       <div style="display: flex; gap: 0.5rem; align-items: center;">
-        <select id="select-reminders-days" class="filter-input" style="border-radius: 8px; font-weight: 700; background: var(--bg-card, #111827); color: #fff;">
-          <option value="1" selected>📅 Citas de Mañana</option>
-          <option value="0">📅 Citas de Hoy</option>
+        <select id="select-reminders-days" class="filter-input" style="border-radius: 8px; font-weight: 700; background: var(--bg-card); color: #fff;">
+          <option value="1" selected>Citas de Mañana</option>
+          <option value="0">Citas de Hoy</option>
         </select>
-        <button id="btn-trigger-reminders" class="btn btn-primary" type="button">🚀 Enviar Recordatorios</button>
+        <button id="btn-trigger-reminders" class="btn btn-primary" type="button">Enviar Recordatorios</button>
       </div>
     </div>
     <div id="reminders-result" style="display: none; margin-bottom: 2rem;"></div>
@@ -143,7 +51,7 @@
     <div class="modal-card modal-brand" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <h2 class="modal-title" id="modal-title">Nueva Regla de Automatización</h2>
-        <button id="modal-close" class="btn btn-secondary btn-sm" type="button">✕ Cerrar</button>
+        <button id="modal-close" class="btn btn-secondary btn-sm" type="button">Cerrar</button>
       </div>
       <form id="rule-form" class="form-grid">
         <input type="hidden" id="rule-id" />
@@ -180,7 +88,7 @@
           <label for="rule-reply">Mensaje de Respuesta Automática</label>
           <textarea id="rule-reply" name="rule-reply" rows="4" class="filter-input" style="width: 100%; border-radius: 8px;" placeholder="Hola {client_name}, gracias por escribirnos! Nuestros precios y servicios son..."></textarea>
           <p class="help-text" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
-            💡 Puedes usar etiquetas dinámicas: <code>{client_name}</code> (nombre del cliente) y <code>{phone}</code> (teléfono).
+            Puedes usar etiquetas dinámicas: <code>{client_name}</code> (nombre del cliente) y <code>{phone}</code> (teléfono).
           </p>
         </div>
 
@@ -199,7 +107,6 @@
   <script src="../static/js/app-config.js"></script>
   <script src="../static/js/admin-auth.js"></script>
   <script src="../static/js/admin-api.js"></script>
-  <script src="../static/js/site.js"></script>
   <script src="../static/js/menu-component.js"></script>
   <script>
     (function() {
@@ -248,13 +155,13 @@
                 <div class="rule-body">
                   ${rule.keywords ? `<p style="margin: 0 0 0.5rem 0;"><strong>Palabras:</strong> <code>${rule.keywords}</code></p>` : ''}
                   <p style="margin: 0; color: #e2e8f0;">
-                    ${rule.action_type === 'send_session_reminder' ? '📅 Envía recordatorio de citas del cliente' : (rule.reply_message || 'Sin mensaje de respuesta')}
+                    ${rule.action_type === 'send_session_reminder' ? 'Envía recordatorio de citas del cliente' : (rule.reply_message || 'Sin mensaje de respuesta')}
                   </p>
                 </div>
               </div>
               <div class="rule-actions">
-                <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="editRule(${rule.id})">✏️ Editar</button>
-                <button class="btn btn-secondary btn-sm" style="background: rgba(239,68,68,0.15); color: #f87171;" onclick="deleteRule(${rule.id})">🗑️ Eliminar</button>
+                <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="editRule(${rule.id})">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="background: rgba(239,68,68,0.15); color: var(--danger);" onclick="deleteRule(${rule.id})">🗑️ Eliminar</button>
               </div>
             </div>
           `).join('');
@@ -365,8 +272,8 @@
 
           const hasErrors = data.failed_count > 0;
           const statusBg = hasErrors ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)';
-          const statusBorder = hasErrors ? '#ef4444' : '#10b981';
-          const titleColor = hasErrors ? '#f87171' : '#10b981';
+          const statusBorder = hasErrors ? 'var(--danger)' : 'var(--success)';
+          const titleColor = hasErrors ? 'var(--danger)' : 'var(--success)';
 
           remindersResult.innerHTML = `
             <div style="padding: 1.25rem; border-radius: 10px; background: ${statusBg}; border: 1px solid ${statusBorder};">
@@ -374,10 +281,10 @@
                 ${hasErrors ? '⚠️ Resumen del Envío de Recordatorios (con alertas)' : '✅ Proceso de Recordatorios Completado con Éxito'}
               </h4>
               <p style="margin: 0 0 1rem 0; font-size: 0.9rem; color: #e2e8f0;">
-                📅 Fecha de Citas: <strong>${data.target_date || ''}</strong> | 
+                Fecha de Citas: <strong>${data.target_date || ''}</strong> | 
                 Citas encontradas: <strong>${data.total_appointments}</strong> | 
-                Enviados: <strong style="color: #10b981;">${data.sent_count}</strong> | 
-                Fallidos: <strong style="color: #ef4444;">${data.failed_count}</strong> | 
+                Enviados: <strong style="color: var(--success);">${data.sent_count}</strong> | 
+                Fallidos: <strong style="color: var(--danger);">${data.failed_count}</strong> | 
                 Sin Teléfono: <strong>${data.skipped_count || 0}</strong>
               </p>
 
@@ -386,31 +293,31 @@
                   ${data.details.map(d => {
                     const isSent = d.status === 'sent';
                     const isSkipped = d.status === 'skipped';
-                    const badgeBg = isSent ? '#10b981' : (isSkipped ? '#f59e0b' : '#ef4444');
+                    const badgeBg = isSent ? 'var(--success)' : (isSkipped ? 'var(--warning)' : 'var(--danger)');
                     const statusText = isSent ? '✅ Enviado' : (isSkipped ? '⚠️ Sin Teléfono' : '❌ Error');
                     
                     return `
-                      <div style="background: var(--bg-main, #0b0f17); border: 1px solid var(--border, #1e2a3a); border-radius: 8px; padding: 0.85rem;">
+                      <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; gap: 0.5rem;">
                           <div>
-                            <strong style="color: #fff; font-size: 0.95rem;">👤 ${d.client_name || 'Cliente'}</strong>
-                            <span style="color: var(--text-secondary); font-size: 0.85rem; margin-left: 0.5rem;">📱 ${d.phone || 'Sin número'}</span>
+                            <strong style="color: #fff; font-size: 0.95rem;">${d.client_name || 'Cliente'}</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.85rem; margin-left: 0.5rem;">${d.phone || 'Sin número'}</span>
                           </div>
                           <span style="background: ${badgeBg}; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px;">
                             ${statusText}
                           </span>
                         </div>
                         <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem;">
-                          ✨ Servicio: <strong>${d.service_name}</strong> | Hora: <strong>${d.appointment_time} hs</strong>
+                          Servicio: <strong>${d.service_name}</strong> | Hora: <strong>${d.appointment_time} hs</strong>
                         </div>
                         ${d.error ? `
-                          <div style="color: #ef4444; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; background: rgba(239, 68, 68, 0.15); padding: 0.4rem 0.6rem; border-radius: 4px;">
+                          <div style="color: var(--danger); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; background: rgba(239, 68, 68, 0.15); padding: 0.4rem 0.6rem; border-radius: 4px;">
                             ❌ Causante: ${d.error}
                           </div>
                         ` : ''}
                         ${d.message_sent ? `
                           <details style="margin-top: 0.4rem;">
-                            <summary style="font-size: 0.8rem; color: var(--accent, #7c6af7); cursor: pointer; font-weight: 600;">💬 Ver mensaje de WhatsApp enviado</summary>
+                            <summary style="font-size: 0.8rem; color: var(--accent); cursor: pointer; font-weight: 600;">Ver mensaje de WhatsApp enviado</summary>
                             <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.82rem; background: rgba(0,0,0,0.3); padding: 0.6rem; border-radius: 6px; margin-top: 0.4rem; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.05);">${d.message_sent}</pre>
                           </details>
                         ` : ''}
@@ -422,11 +329,11 @@
             </div>
           `;
         } catch (err) {
-          remindersResult.innerHTML = '<div class="test-result error" style="padding: 1rem; color: #ef4444;">❌ Error ejecutando el envío de recordatorios. Comprueba la conexión.</div>';
+          remindersResult.innerHTML = '<div class="test-result error" style="padding: 1rem; color: var(--danger);">❌ Error ejecutando el envío de recordatorios. Comprueba la conexión.</div>';
         }
 
         btnReminders.disabled = false;
-        btnReminders.textContent = '🚀 Enviar Recordatorios';
+        btnReminders.textContent = 'Enviar Recordatorios';
       });
 
       btnNew.addEventListener('click', () => openModal());

@@ -112,15 +112,15 @@ class TrainingController {
         </div>
         <p class="course-desc">${this.esc(c.description || '')}</p>
         <div class="course-meta">
-          <span>👤 ${this.esc(c.instructor_name)}</span>
-          <span>📂 ${this.esc(c.category)}</span>
-          <span>⏱ ${duration}</span>
-          <span>📅 Acceso: ${c.access_expiry_days} días</span>
+          <span>${this.esc(c.instructor_name)}</span>
+          <span>${this.esc(c.category)}</span>
+          <span>${duration}</span>
+          <span>Acceso: ${c.access_expiry_days} días</span>
         </div>
         <div class="course-actions">
           <button class="btn btn-secondary btn-sm" onclick="openCourseDetail(${c.id})">Ver / Editar</button>
           <button class="btn btn-secondary btn-sm" onclick="manageCourseUsers(${c.id}, '${this.esc(c.title)}')">Usuarios</button>
-          <button class="btn btn-secondary btn-sm" onclick="copyCourseUrl(${c.id})">📋 Copiar URL</button>
+          <button class="btn btn-secondary btn-sm" onclick="copyCourseUrl(${c.id})">Copiar URL</button>
           <button class="btn btn-danger btn-sm" onclick="toggleCourse(${c.id}, ${!c.is_active})">
             ${c.is_active ? 'Desactivar' : 'Activar'}
           </button>
@@ -461,7 +461,7 @@ class TrainingController {
           <div class="user-info">
             <h4>${this.esc(u.full_name)} <small class="text-muted">@${this.esc(u.username)}</small></h4>
             <div class="user-meta">
-              ${u.email ? `📧 ${this.esc(u.email)} · ` : ''}
+              ${u.email ? `${this.esc(u.email)} · ` : ''}
               Expira: ${expires.toLocaleDateString('es-ES')}
               ${expired ? '<span class="status-badge status-inactive">Expirado</span>' : '<span class="status-badge status-active">Activo</span>'}
               · Accesos: ${u.access_count}

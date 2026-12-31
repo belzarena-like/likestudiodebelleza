@@ -3,6 +3,7 @@
  * Reusable modal for creating payments from any page
  */
 
+import { toDateValue } from '../../core/utils.js';
 import { PaymentService } from '../../services/payment.service.js';
 import { clientService } from '../../services/client.service.js';
 import { serviceService } from '../../services/service.service.js';
@@ -37,9 +38,6 @@ export class PaymentModal {
   }
   
   initialize() {
-    // Add custom styles for payment modal to match app brand
-    this.addStyles();
-    
     // Create modal HTML
     this.createModalHTML();
     
@@ -48,41 +46,6 @@ export class PaymentModal {
     
     // Load services for dropdown
     this.loadServices();
-  }
-  
-  addStyles() {
-    if (document.getElementById('payment-modal-styles')) return;
-    
-    const style = document.createElement('style');
-    style.id = 'payment-modal-styles';
-    style.textContent = `
-      .payment-modal-overlay {
-        --brand: #ff365f;
-      }
-      .payment-modal .modal-header {
-        border-bottom: 2px solid var(--brand);
-      }
-      .payment-modal .modal-title {
-        color: var(--brand);
-      }
-      .payment-modal .btn-primary {
-        background: var(--brand);
-        border-color: var(--brand);
-      }
-      .payment-modal .btn-primary:hover {
-        background: #e03050;
-        border-color: #e03050;
-      }
-      .payment-modal .form-field label {
-        color: #e7edf8;
-      }
-      .payment-modal select:focus,
-      .payment-modal input:focus {
-        border-color: var(--brand);
-        box-shadow: 0 0 0 3px rgba(255, 54, 99, 0.2);
-      }
-    `;
-    document.head.appendChild(style);
   }
   
   createModalHTML() {
@@ -174,7 +137,7 @@ export class PaymentModal {
     this.notesInput = this.modal.querySelector('#payment-modal-notes');
     
     // Set default date to today
-    this.paymentDateInput.value = new Date().toISOString().split('T')[0];
+    this.paymentDateInput.value = toDateValue();
   }
   
   initEventListeners() {
@@ -312,7 +275,7 @@ export class PaymentModal {
     
     // Reset form
     this.form.reset();
-    this.paymentDateInput.value = new Date().toISOString().split('T')[0];
+    this.paymentDateInput.value = toDateValue();
     
     // Remove client info display
     const clientInfo = this.clientSelect.parentElement.querySelector('.client-info');
