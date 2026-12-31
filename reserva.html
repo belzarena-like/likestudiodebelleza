@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reserva Online | Like Studio Academy</title>
+  <title>Reserva online | Like Studio Academy</title>
+  <meta name="description" content="Reserva tu cita en Like Studio Academy: elige servicio, fecha y hora." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/menu-component.css" />
+  <link rel="stylesheet" href="css/site.css" />
   <script>
     (() => {
       const params = new URLSearchParams(window.location.search);
@@ -19,35 +22,24 @@
   </script>
 </head>
 <body>
-  <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
-
-  <!-- Menu will be automatically rendered here by the component -->
   <header class="topbar"></header>
 
-  <main class="section">
-    <p class="eyebrow">Reservas</p>
-    <h1>Reserva tu cita online</h1>
-    <p class="lead">Selecciona el servicio, profesional y horario disponible. La duracion se calcula automaticamente.</p>
+  <main class="section section-tight">
+    <div class="page-head">
+      <h1>Reserva tu cita</h1>
+      <p class="lead">Elige el servicio, el día y la hora. La duración se calcula automáticamente.</p>
+    </div>
 
     <div class="booking-panel">
-
-      <div class="groupon-alert" role="alert">
-        <span class="groupon-alert-icon">🎟️</span>
-        <div class="groupon-alert-body">
-          <strong>Importante:</strong>
-          <ul style="margin-top: 8px; padding-left: 20px; list-style-type: none;">
-            <li style="margin-bottom: 8px;">• El sistema online no admite reservas con cupón Groupon. Contáctanos directamente por WhatsApp para validarlo y reservar tu cita.</li>
-            <li style="margin-bottom: 8px;">• Las citas de micropigmentación capilar solo se pueden reservar por WhatsApp.</li>
-          </ul>
-          <div style="display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap;">
-            <a class="groupon-alert-link" href="https://api.whatsapp.com/send?phone=34603749744&text=Hola,%20quiero%20reservar%20una%20cita%20con%20cup%C3%B3n%20Groupon" target="_blank" rel="noreferrer">
-              💬 WhatsApp para Groupon (+34 603 749 744)
-            </a>
-            <a class="groupon-alert-link" href="https://api.whatsapp.com/send?phone=34613220919&text=Hola,%20quiero%20reservar%20una%20cita%20de%20micropigmentaci%C3%B3n%20capilar" target="_blank" rel="noreferrer">
-              📱 WhatsApp para Capilar (+34 613 22 09 19)
-            </a>
-          </div>
+      <div class="notice">
+        <strong>Estas citas se reservan por WhatsApp</strong>
+        <ul>
+          <li>Cupones Groupon: los validamos contigo antes de reservar.</li>
+          <li>Micropigmentación capilar.</li>
+        </ul>
+        <div class="form-actions">
+          <a class="btn btn-sm btn-whatsapp" href="https://api.whatsapp.com/send?phone=34603749744&text=Hola,%20quiero%20reservar%20una%20cita%20con%20cup%C3%B3n%20Groupon" target="_blank" rel="noreferrer">Groupon: 603 749 744</a>
+          <a class="btn btn-sm btn-whatsapp" href="https://api.whatsapp.com/send?phone=34613220919&text=Hola,%20quiero%20reservar%20una%20cita%20de%20micropigmentaci%C3%B3n%20capilar" target="_blank" rel="noreferrer">Capilar: 613 220 919</a>
         </div>
       </div>
 
@@ -58,6 +50,7 @@
             <option value="">Seleccionar...</option>
           </select>
           <p class="booking-info" id="service-duration"></p>
+          <p class="notice" id="capilar-alert" role="alert" style="display: none">Este servicio solo se reserva por WhatsApp: <a class="text-link" href="https://api.whatsapp.com/send?phone=34613220919&text=Hola,%20quiero%20reservar%20una%20cita%20de%20micropigmentaci%C3%B3n%20capilar" target="_blank" rel="noreferrer">613 220 919</a>.</p>
         </div>
         <div hidden>
           <label for="professional">Profesional</label>
@@ -77,8 +70,8 @@
           <p class="booking-info" id="slot-message">Selecciona servicio, profesional y fecha para ver horarios.</p>
           <p class="booking-info" id="suggestion-message"></p>
           <div id="suggestions" class="booking-slots"></div>
-          <p class="booking-info" style="margin-top: 8px; font-size: 0.85rem; color: #9ca3af;">
-            💡 Los horarios mostrados garantizan que el servicio termine antes del cierre. Servicios de 1h o más solo permiten reservas en horas completas (ej: 10:00, 11:00). Se requiere reservar con al menos 4 horas de anticipación.
+          <p class="booking-info">
+            Los horarios mostrados garantizan que el servicio termine antes del cierre. Servicios de 1h o más solo permiten reservas en horas completas (ej: 10:00, 11:00). Se requiere reservar con al menos 4 horas de anticipación.
           </p>
         </div>
         <div>
@@ -86,7 +79,7 @@
           <input id="full-name" required />
         </div>
         <div>
-          <label for="phone">Telefono</label>
+          <label for="phone">Teléfono</label>
           <input id="phone" required />
         </div>
         <div>
@@ -99,7 +92,7 @@
         </div>
         <div class="form-grid-1">
           <label for="notes">Notas</label>
-          <textarea id="notes" placeholder="Alguna observacion?"></textarea>
+          <textarea id="notes" placeholder="¿Alguna observación?"></textarea>
         </div>
         <div class="form-grid-1 booking-summary" id="summary">
           Selecciona un horario para ver el resumen.
@@ -112,13 +105,11 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <p>&copy; <span id="year"></span> LIKE STUDIO ACADEMY, SOCIEDAD LIMITADA | <a href="aviso-legal.html" class="text-link">Aviso Legal</a></p>
-  </footer>
+  <footer class="footer"></footer>
 
   <script src="static/js/app-config.js"></script>
-  <script src="static/js/site.js"></script>
   <script src="static/js/booking-controller.js"></script>
+  <script src="static/js/site.js"></script>
   <script src="static/js/menu-component.js"></script>
 </body>
 </html>

@@ -1,17 +1,4 @@
 /* Academia — public student viewer */
-:root {
-  --bg:          #070a0f;
-  --bg-card:     #111827;
-  --bg-input:    #0d1520;
-  --border:      #1e2a3a;
-  --text:        #e7edf8;
-  --text-muted:  #8a96b0;
-  --accent:      #7c6af7;
-  --danger:      #f87171;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text); font-family: "Manrope", sans-serif; min-height: 100vh; }
 
 /* ── Login ─────────────────────────────────────────────────────────────────── */
 .login-screen {
@@ -32,6 +19,9 @@ body { background: var(--bg); color: var(--text); font-family: "Manrope", sans-s
 }
 
 .login-logo img {
+  padding: 6px;
+  border-radius: 14px;
+  background: #fff;
   width: 80px;
   height: 80px;
   border-radius: 50%;
@@ -62,29 +52,11 @@ body { background: var(--bg); color: var(--text); font-family: "Manrope", sans-s
   color: var(--text-muted);
 }
 
-.form-group input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
-  font-size: 1rem;
-  font-family: inherit;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
 .login-error {
   color: var(--danger);
   font-size: 0.875rem;
   margin-bottom: 1rem;
 }
-
-.btn-full { width: 100%; }
 
 /* ── Course Layout ─────────────────────────────────────────────────────────── */
 .course-screen { height: calc(100vh - 60px); }
@@ -131,11 +103,11 @@ body { background: var(--bg); color: var(--text); font-family: "Manrope", sans-s
 }
 
 .video-list-item:hover {
-  background: rgba(124, 106, 247, 0.08);
+  background: var(--accent-soft);
 }
 
 .video-list-item.active {
-  background: rgba(124, 106, 247, 0.12);
+  background: var(--accent-soft);
   border-left-color: var(--accent);
 }
 
@@ -153,7 +125,7 @@ body { background: var(--bg); color: var(--text); font-family: "Manrope", sans-s
 }
 
 .video-list-item.active .item-num {
-  background: var(--accent);
+  background: var(--accent-fill);
 }
 
 .item-info { flex: 1; min-width: 0; }
@@ -211,7 +183,7 @@ body { background: var(--bg); color: var(--text); font-family: "Manrope", sans-s
 }
 
 .expiry-badge {
-  background: rgba(124, 106, 247, 0.15);
+  background: var(--accent-soft);
   color: var(--accent);
   padding: 0.2rem 0.6rem;
   border-radius: 12px;
@@ -230,7 +202,6 @@ body { background: var(--bg); color: var(--text); font-family: "Manrope", sans-s
   transition: opacity 0.2s;
 }
 .btn:hover { opacity: 0.85; }
-.btn-primary { background: var(--accent); color: #fff; }
 .btn-secondary { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); }
 .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; }
 

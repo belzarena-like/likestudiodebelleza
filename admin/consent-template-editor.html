@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editar plantilla | Like Studio Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin-common.css" />
+  <link rel="stylesheet" href="../css/menu-component.css" />
+  <link rel="stylesheet" href="../css/consent.css" />
+</head>
+<body>
+  <header class="topbar"></header>
+
+  <main class="admin-page-main">
+    <div class="editor-head">
+      <div>
+        <h1 class="page-title" id="page-title">Nueva plantilla</h1>
+        <p class="page-subtitle" id="version-note"></p>
+      </div>
+      <div class="form-actions">
+        <a class="btn btn-ghost" href="consent-templates.html">Volver</a>
+        <button class="btn" type="submit" form="editor" id="save">Guardar plantilla</button>
+      </div>
+    </div>
+
+    <div class="editor-layout">
+      <form id="editor" class="editor-form" novalidate>
+        <section class="panel">
+          <h2>Datos generales</h2>
+          <div class="form-grid">
+            <div class="form-grid-full">
+              <label for="name">Nombre en el panel</label>
+              <input id="name" maxlength="180" required />
+            </div>
+            <div class="form-grid-full">
+              <label for="description">Descripción breve</label>
+              <input id="description" maxlength="300" />
+            </div>
+            <div class="form-grid-full">
+              <label for="title">Título del documento</label>
+              <input id="title" maxlength="250" required />
+            </div>
+            <div class="form-grid-full">
+              <label for="intro">Texto bajo el título</label>
+              <input id="intro" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Campos</h2>
+          <p class="form-note">Los datos que rellena el cliente. Después colócalos dentro del texto.</p>
+          <div id="fields" class="editor-stack"></div>
+          <div class="editor-add">
+            <button class="btn btn-secondary btn-sm" type="button" id="add-field">Añadir campo</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Contenido</h2>
+          <p class="form-note">Usa «Insertar campo» para que un dato se rellene en mitad de la frase. La fecha, el profesional y la firma se añaden solos al final.</p>
+          <div id="blocks" class="editor-stack"></div>
+          <div class="editor-add" id="add-block">
+            <button class="btn btn-secondary btn-sm" type="button" data-add="heading">Título</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-add="paragraph">Párrafo</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-add="list">Lista</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-add="check">Casilla</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-add="fields">Grupo de campos</button>
+          </div>
+        </section>
+      </form>
+
+      <section aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Vista previa</h2>
+        <div id="preview" class="editor-preview"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../static/js/app-config.js"></script>
+  <script src="../static/js/admin-auth.js"></script>
+  <script src="../static/js/menu-component.js"></script>
+  <script type="module" src="js/consent-template-editor.js"></script>
+</body>
+</html>

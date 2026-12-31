@@ -1,217 +1,153 @@
 /**
- * Consent Selector Controller - Refactored to use clean architecture
+ * Consent selector - Choose the client and the document to sign
  */
 
 import { appointmentService } from '../../src/services/appointment.service.js';
-import { storage } from '../../src/core/storage.js';
-import { Toast } from '../../src/ui/components/toast.js';
-import { formatDate } from '../../src/core/utils.js';
+import { consentTemplateService } from '../../src/services/consent-template.service.js';
+import { clientPrefill } from '../../src/consents/client-prefill.js';
+import { isPlaceholderDocument } from '../../src/consents/template-schema.js';
+import { escapeHtml, toDateValue } from '../../src/core/utils.js';
+
+/** Which of the original documents fits a service name. */
+function suggestedSlug(serviceName) {
+  const name = String(serviceName || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (!name) return null;
+  if (name.includes('capilar')) return 'capilar-condiciones';
+  if (name.includes('eliminacion') || name.includes('tatuaje')) return 'laser-eliminacion';
+  if (name.includes('laser') || name.includes('depil')) return 'laser-depilacion';
+  if (name.includes('micro') || name.includes('ceja') || name.includes('labio')) return 'micropigmentacion';
+  return 'estetico';
+}
 
 class ConsentSelectorController {
   constructor() {
-    this.STORAGE_KEY = 'likestudio_client_prefill_v1';
+    this.day = document.getElementById('day');
+    this.professional = document.getElementById('professional');
+    this.appointmentList = document.getElementById('appointments');
+    this.templateList = document.getElementById('templates');
+    this.templates = [];
+    this.appointments = [];
 
-    // DOM elements
-    this.dayListDate = document.getElementById('consent-daylist-date');
-    this.dayListProfessional = document.getElementById('consent-daylist-professional');
-    this.dayListRefresh = document.getElementById('consent-daylist-refresh');
-    this.dayListItems = document.getElementById('consent-daylist-items');
-    this.dayListMessage = document.getElementById('consent-daylist-message');
-    this.selectedClient = document.getElementById('selected-client');
-    this.clearClient = document.getElementById('clear-client');
-    this.consentType = document.getElementById('consent-type');
-    this.professionalInput = document.getElementById('professional');
-    this.openConsent = document.getElementById('open-consent');
-    this.consentMessage = document.getElementById('consent-message');
+    this.day.value = toDateValue();
+    this.day.addEventListener('change', () => this.loadAppointments());
+    this.professional.addEventListener('change', () => this.renderAppointments());
+    this.appointmentList.addEventListener('click', (event) => {
+      const item = event.target.closest('[data-index]');
+      if (item) this.selectAppointment(this.visibleAppointments()[item.dataset.index]);
+    });
+    document.getElementById('clear-client').addEventListener('click', () => this.select(null));
 
-    this.initEventListeners();
-    this.applyUrlPrefill();
-    this.loadDayList();
-  }
-
-  initEventListeners() {
-    // Day list refresh
-    this.dayListRefresh.addEventListener('click', () => this.loadDayList());
-    this.dayListDate.addEventListener('change', () => this.loadDayList());
-    this.dayListProfessional.addEventListener('change', () => this.loadDayList());
-
-    // Client selection from day list
-    this.dayListItems.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-payload]');
-      if (btn) {
-        try {
-          const payload = JSON.parse(btn.getAttribute('data-payload').replace(/&#39;/g, "'"));
-          this.applyPrefill(payload);
-        } catch (error) {
-          Toast.error('Error al seleccionar cliente');
-        }
-      }
+    const search = document.getElementById('client-search');
+    window.LikeStudioWidgets.attachClientAutocomplete(search, { minChars: 2 });
+    search.addEventListener('ls:select', ({ detail }) => {
+      this.select({
+        full_name: detail.full_name,
+        id_number: detail.id_number,
+        phone: detail.phone,
+        email: detail.email,
+      });
+      search.value = '';
     });
 
-    // Clear client
-    this.clearClient.addEventListener('click', () => {
-      this.clearPrefill();
-      this.renderSelected({});
-    });
-
-    // Open consent
-    this.openConsent.addEventListener('click', () => {
-      this.consentMessage.textContent = '';
-      const stored = this.readStored();
-      
-      if (!stored.full_name && !stored.phone && !stored.id_number) {
-        this.consentMessage.textContent = 'Selecciona un cliente antes de abrir el consentimiento';
-        Toast.error('Selecciona un cliente antes de abrir el consentimiento');
-        return;
-      }
-      
-      window.open(this.resolveConsentPath(this.consentType.value), '_blank', 'noopener');
-    });
+    this.select(this.clientFromUrl() || clientPrefill.get());
+    this.loadTemplates();
+    this.loadAppointments();
   }
 
-  localDateString(date) {
-    const base = date || new Date();
-    return `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
+  /** The sessions page opens this one with the client in the address. */
+  clientFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.get('client_name')) return null;
+    window.history.replaceState({}, '', window.location.pathname);
+    return {
+      full_name: params.get('client_name'),
+      id_number: params.get('client_id_number') || '',
+      phone: params.get('client_phone') || '',
+      service_name: params.get('service_name') || '',
+      professional_name: params.get('professional_name') || '',
+    };
   }
 
-  readStored() {
-    return storage.get(this.STORAGE_KEY, {});
-  }
+  select(client) {
+    this.client = client;
+    if (client) clientPrefill.set(client);
+    else clientPrefill.clear();
 
-  storePrefill(data) {
-    storage.set(this.STORAGE_KEY, data);
-  }
-
-  clearPrefill() {
-    storage.remove(this.STORAGE_KEY);
-  }
-
-  renderSelected(data) {
-    if (!data || !data.full_name) {
-      this.selectedClient.textContent = 'No hay cliente seleccionado';
-      return;
+    document.getElementById('selected-client').hidden = !client;
+    if (client) {
+      const details = [
+        client.phone,
+        isPlaceholderDocument(client.id_number) ? '' : client.id_number,
+        client.service_name,
+      ].filter(Boolean).join(', ');
+      document.getElementById('selected-client-name').innerHTML =
+        `<strong>${escapeHtml(client.full_name)}</strong><br />${escapeHtml(details)}`;
     }
-    
-    const parts = [
-      data.full_name,
-      data.phone ? `Tel. ${data.phone}` : null,
-      data.id_number ? `DNI ${data.id_number}` : null,
-    ].filter(Boolean);
-    
-    this.selectedClient.textContent = parts.join(' · ');
+    this.renderTemplates();
   }
 
-  guessConsentType(serviceName) {
-    const value = String(serviceName || '').toLowerCase();
-    if (value.includes('capilar')) return 'capilar';
-    if (value.includes('eliminacion') || value.includes('tatuaje')) return 'laser-eliminacion';
-    if (value.includes('laser') || value.includes('depil')) return 'laser';
-    if (value.includes('estet')) return 'estetico';
-    return 'micropigmentacion';
+  selectAppointment(item) {
+    this.select({
+      full_name: item.client_name,
+      phone: item.client_phone || '',
+      service_name: item.service_name || '',
+      professional_name: item.professional_name || '',
+    });
   }
 
-  resolveConsentPath(type) {
-    if (type === 'capilar') return 'consent-capilar-condiciones.html';
-    if (type === 'estetico') return 'consent-estetico.html';
-    if (type === 'laser') return 'consent-laser.html';
-    if (type === 'laser-eliminacion') return 'consent-eliminacion-laser.html';
-    return 'consent-micropigmentacion.html';
-  }
-
-  applyPrefill(data) {
-    if (!data) return;
-    
-    this.storePrefill(data);
-    this.renderSelected(data);
-    
-    if (data.service_name) {
-      this.consentType.value = this.guessConsentType(data.service_name);
-    }
-    
-    if (data.professional_name && !this.professionalInput.value) {
-      this.professionalInput.value = data.professional_name;
+  async loadTemplates() {
+    try {
+      this.templates = await consentTemplateService.list();
+      this.renderTemplates();
+    } catch {
+      this.templateList.innerHTML = '<p class="form-note">No se pudieron cargar los documentos.</p>';
     }
   }
 
-  async loadDayList() {
-    const dateValue = this.dayListDate.value || this.localDateString();
-    const professional = this.dayListProfessional.value;
-    
-    this.dayListMessage.textContent = 'Cargando citas...';
-    this.dayListItems.innerHTML = '';
+  renderTemplates() {
+    if (!this.templates.length) return;
+    const suggested = suggestedSlug(this.client?.service_name);
+    const ordered = [...this.templates]
+      .sort((a, b) => (b.slug === suggested) - (a.slug === suggested));
+    this.templateList.innerHTML = ordered.map((template) => `
+      <a class="pick-item" href="consent-form.html?template=${encodeURIComponent(template.slug)}">
+        <strong>${escapeHtml(template.name)}${template.slug === suggested ? ' <span class="badge badge-purple">Sugerido</span>' : ''}</strong>
+        <small>${escapeHtml(template.description)}</small>
+      </a>`).join('');
+  }
 
+  async loadAppointments() {
+    this.appointmentList.innerHTML = '<p class="form-note">Cargando citas…</p>';
     try {
       const data = await appointmentService.searchAppointments({
-        start_date: dateValue,
-        end_date: dateValue,
+        start_date: this.day.value,
+        end_date: this.day.value,
         appointment_type: 'appointment',
         limit: 200,
         offset: 0,
       });
-
-      let items = data.items || [];
-      
-      if (professional) {
-        items = items.filter(item => 
-          String(item.professional_name || '').toLowerCase() === professional.toLowerCase()
-        );
-      }
-
-      if (!items.length) {
-        this.dayListMessage.textContent = 'No hay citas para este día';
-        return;
-      }
-
-      this.dayListMessage.textContent = '';
-      this.renderDayList(items);
-    } catch (error) {
-      this.dayListMessage.textContent = 'Error al cargar citas';
-      Toast.error('No se pudieron cargar las citas');
+      this.appointments = data.items;
+      this.renderAppointments();
+    } catch {
+      this.appointmentList.innerHTML = '<p class="form-note">No se pudieron cargar las citas.</p>';
     }
   }
 
-  renderDayList(items) {
-    this.dayListItems.innerHTML = items.map(item => {
-      const time = String(item.start_time || '').slice(0, 5);
-      const name = String(item.client_name || 'Cliente').trim();
-      const service = String(item.service_name || '').trim();
-      
-      const payload = {
-        full_name: name,
-        id_number: '',
-        phone: item.client_phone || '',
-        email: '',
-        service_name: item.service_name || '',
-        professional_name: item.professional_name || '',
-      };
-      
-      return `<button class="btn btn-secondary btn-sm" type="button" data-payload='${JSON.stringify(payload).replace(/'/g, "&#39;")}'>
-        ${time} · ${name}${service ? ' · ' + service : ''}
-      </button>`;
-    }).join('');
+  visibleAppointments() {
+    const wanted = this.professional.value;
+    return this.appointments.filter((item) => !wanted || item.professional_name === wanted);
   }
 
-  applyUrlPrefill() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const prefill = {
-      full_name: urlParams.get('client_name') || '',
-      id_number: urlParams.get('client_id_number') || '',
-      phone: urlParams.get('client_phone') || '',
-      email: '',
-      service_name: urlParams.get('service_name') || '',
-      professional_name: urlParams.get('professional_name') || '',
-    };
-
-    if (prefill.full_name || prefill.phone || prefill.id_number) {
-      this.applyPrefill(prefill);
-    } else {
-      this.renderSelected(this.readStored());
-    }
-
-    // Set today's date
-    this.dayListDate.value = this.localDateString();
+  renderAppointments() {
+    const items = this.visibleAppointments();
+    this.appointmentList.innerHTML = items.length
+      ? items.map((item, index) => `
+        <button class="pick-item" type="button" data-index="${index}">
+          <strong>${escapeHtml(item.client_name || 'Cliente')}</strong>
+          <small>${escapeHtml([String(item.start_time || '').slice(0, 5), item.service_name].filter(Boolean).join(', '))}</small>
+        </button>`).join('')
+      : '<p class="form-note">No hay citas este día.</p>';
   }
 }
 
-// Initialize controller
 new ConsentSelectorController();

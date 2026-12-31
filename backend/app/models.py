@@ -15,6 +15,7 @@ from sqlalchemy import (
     String,
     Text,
     Time,
+    UniqueConstraint,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -49,6 +50,7 @@ class ConsentType(str, Enum):
     MICROPIGMENTATION_CAPILAR = "micropigmentation_capilar"
     AESTHETIC_TREATMENT = "aesthetic_treatment"
     LASER = "laser"
+    CUSTOM = "custom"
 
 
 class Client(Base):
@@ -144,6 +146,58 @@ class TreatmentSession(Base):
     appointments: Mapped[list["Appointment"]] = relationship(back_populates="session")
 
 
+class ConsentTemplate(Base):
+    """A consent document. Its text lives in immutable versions."""
+
+    __tablename__ = "consent_templates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    slug: Mapped[str] = mapped_column(
+        String(80), unique=True, index=True, nullable=False
+    )
+    name: Mapped[str] = mapped_column(String(180), nullable=False)
+    description: Mapped[str | None] = mapped_column(String(300))
+    consent_type: Mapped[ConsentType] = mapped_column(
+        SQLEnum(ConsentType), nullable=False
+    )
+    is_builtin: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
+        nullable=False,
+    )
+
+    versions: Mapped[list["ConsentTemplateVersion"]] = relationship(
+        back_populates="template",
+        cascade="all, delete-orphan",
+        order_by="ConsentTemplateVersion.version",
+    )
+
+
+class ConsentTemplateVersion(Base):
+    """Snapshot of a template. Never edited: signed consents point to it."""
+
+    __tablename__ = "consent_template_versions"
+    __table_args__ = (UniqueConstraint("template_id", "version"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    template_id: Mapped[int] = mapped_column(
+        ForeignKey("consent_templates.id"), nullable=False, index=True
+    )
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    content: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, nullable=False
+    )
+
+    template: Mapped[ConsentTemplate] = relationship(back_populates="versions")
+
+
 class Consent(Base):
     __tablename__ = "consents"
 
@@ -164,13 +218,23 @@ class Consent(Base):
     signature_text: Mapped[str] = mapped_column(String(220), nullable=False)
     signed_at: Mapped[date] = mapped_column(Date, nullable=False)
 
-    signature_image_path: Mapped[str] = mapped_column(String(500), nullable=True)
+    # Holds the base64 image itself, hence Text.
+    signature_image_path: Mapped[str | None] = mapped_column(Text, nullable=True)
     signature_mime_type: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    template_version_id: Mapped[int | None] = mapped_column(
+        ForeignKey("consent_template_versions.id"), index=True
+    )
+    form_data: Mapped[dict | None] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, nullable=False
     )
 
     client: Mapped[Client] = relationship(back_populates="consents")
+    template_version: Mapped["ConsentTemplateVersion | None"] = relationship()
+
+    @property
+    def template_name(self) -> str | None:
+        return self.template_version.template.name if self.template_version else None
 
 
 class Appointment(Base):

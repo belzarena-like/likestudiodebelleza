@@ -82,9 +82,22 @@ export class ApiClient {
    * Make a POST request with FormData
    */
   async postForm(endpoint, formData) {
-    const url = new URL(this.baseURL + endpoint);
-    const response = await fetch(url, {
-      method: 'POST',
+    return this._sendForm('POST', endpoint, formData);
+  }
+
+  /**
+   * Make a PUT request with FormData
+   */
+  async putForm(endpoint, formData) {
+    return this._sendForm('PUT', endpoint, formData);
+  }
+
+  async _sendForm(method, endpoint, formData) {
+    // The browser sets the multipart Content-Type itself
+    const { 'Content-Type': _, ...headers } = this._getHeaders();
+    const response = await fetch(new URL(this.baseURL + endpoint), {
+      method,
+      headers,
       body: formData,
     });
 
@@ -183,6 +196,16 @@ export class ApiClient {
   }
 
   /**
+   * Validation errors arrive as a list, the rest as plain text
+   */
+  _errorMessage(detail) {
+    if (Array.isArray(detail)) {
+      return detail.map((item) => String(item.msg).replace(/^Value error, /, '')).join('. ');
+    }
+    return detail || 'Request failed';
+  }
+
+  /**
    * Handle API response
    */
   async _handleResponse(response) {
@@ -196,7 +219,7 @@ export class ApiClient {
 
     if (!response.ok) {
       const error = await response.json().catch(() => ({ detail: 'Unknown error' }));
-      throw new ApiError(error.detail || 'Request failed', response.status, error);
+      throw new ApiError(this._errorMessage(error.detail), response.status, error);
     }
 
     // Handle empty responses

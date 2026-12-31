@@ -3,10 +3,10 @@
  * Daily sessions page with agenda view and search functionality
  */
 
+import { toDateValue } from '../../src/core/utils.js';
 import { sessionService } from '../../src/services/session.service.js';
 import { appointmentService } from '../../src/services/appointment.service.js';
 import { serviceService } from '../../src/services/service.service.js';
-import { storage } from '../../src/core/storage.js';
 import { Toast } from '../../src/ui/components/toast.js';
 import { Loading } from '../../src/ui/components/loading.js';
 import { BonusCreator } from '../../src/ui/components/bonus-creator.js';
@@ -15,7 +15,6 @@ import { getStatusLabel, getStatusClass } from '../../src/utils/status-labels.js
 
 class SessionsModernController {
   constructor() {
-    this.CONSENT_KEY = 'likestudio_client_prefill_v1';
     this.agendaItems = [];
     this.historyCache = {};
     this.consentByAppt = {};
@@ -99,7 +98,6 @@ class SessionsModernController {
   }
 
   openConsent(prefill, treatment, professional) {
-    storage.set(this.CONSENT_KEY, prefill);
     const params = new URLSearchParams();
     if (prefill.full_name) params.set('client_name', prefill.full_name);
     if (prefill.id_number) params.set('client_id_number', prefill.id_number);
@@ -299,15 +297,15 @@ class SessionsModernController {
         <div class="client-info">
           <h2 class="client-name">${item.client_name}</h2>
           <div class="client-meta">
-            <span class="client-meta-item">📞 ${item.client_phone || 'Sin teléfono'}</span>
-            <span class="client-meta-item">👤 ${item.professional_name}</span>
-            <span class="client-meta-item">🕐 ${item.start_time} – ${item.end_time}</span>
+            <span class="client-meta-item">${item.client_phone || 'Sin teléfono'}</span>
+            <span class="client-meta-item">${item.professional_name}</span>
+            <span class="client-meta-item">${String(item.start_time).slice(0, 5)} – ${String(item.end_time).slice(0, 5)}</span>
           </div>
         </div>
         <div class="client-badges">
           <span class="badge badge-primary">${item.service_name}</span>
           <span class="badge ${getStatusClass(item.status)}">${getStatusLabel(item.status)}</span>
-          <span class="session-total-counter" data-total-counter>🗓 ${done} sesión${done !== 1 ? 'es' : ''}</span>
+          <span class="session-total-counter" data-total-counter>${done} ${done === 1 ? 'sesión' : 'sesiones'}</span>
         </div>
       </div>
 
@@ -329,7 +327,7 @@ class SessionsModernController {
 
       <div class="card-actions">
         <span class="card-msg" data-msg></span>
-        <button class="btn btn-danger btn-sm" data-attend="no-lost">❌ No asistió (Sesión perdida)</button>
+        <button class="btn btn-danger btn-sm" data-attend="no-lost">No asistió (Sesión perdida)</button>
         <button class="btn btn-secondary btn-sm" data-save-session>Guardar</button>
         <button class="btn btn-secondary btn-sm" data-consent>Consentimiento</button>
         ${sid ? `<button class="btn btn-secondary btn-sm" data-history-toggle="${sid}">Ver historial</button>` : ''}
@@ -339,7 +337,7 @@ class SessionsModernController {
                 data-sid="${item.service_id || ''}" 
                 data-aid="${aid}"
                 data-sname="${(item.service_name || '').replace(/"/g, '&quot;')}"
-                data-prof="${(item.professional_name || '').replace(/"/g, '&quot;')}">💳 Crear pago</button>
+                data-prof="${(item.professional_name || '').replace(/"/g, '&quot;')}">Crear pago</button>
         <button class="btn btn-primary btn-sm" data-attend="yes">✓ Asistió</button>
       </div>
 
@@ -388,7 +386,6 @@ class SessionsModernController {
     if (!filtered.length) {
       parts.push(`
         <div class="empty-state">
-          <div class="empty-state-icon">📅</div>
           <div class="empty-state-title">${q ? 'Sin resultados para "' + q + '"' : 'Sin citas para este día'}</div>
           <div class="empty-state-text">No hay sesiones con los filtros actuales.</div>
         </div>`);
@@ -471,7 +468,6 @@ class SessionsModernController {
       if (!items.length) {
         document.getElementById('sessions-list').innerHTML = `
           <div class="empty-state">
-            <div class="empty-state-icon">🔍</div>
             <div class="empty-state-title">Sin resultados para "${query}"</div>
           </div>`;
         return;
@@ -557,7 +553,7 @@ class SessionsModernController {
       ` : '<p class="search-appointments-empty">Sin sesiones registradas</p>';
 
       // Add appointment form (only if not complete)
-      const today = new Date().toISOString().slice(0, 10);
+      const today = toDateValue();
       const lastAppt = appointments[0] || {};
       const isComplete = total > 0 && done >= total;
       const addApptForm = !isComplete ? `
@@ -629,8 +625,8 @@ class SessionsModernController {
         <div class="search-client-info">
           <h2 class="search-client-name">${clientInfo.client_name}</h2>
           <div class="search-client-meta">
-            <span class="search-client-meta-item">📞 ${clientInfo.client_phone || 'Sin teléfono'}</span>
-            <span class="search-client-meta-item">🗓 ${sessions.length} bono${sessions.length !== 1 ? 's' : ''}</span>
+            <span class="search-client-meta-item">${clientInfo.client_phone || 'Sin teléfono'}</span>
+            <span class="search-client-meta-item">${sessions.length} bono${sessions.length !== 1 ? 's' : ''}</span>
           </div>
         </div>
         <div class="search-client-actions">
@@ -638,7 +634,7 @@ class SessionsModernController {
           <button type="button" class="btn btn-success btn-sm" 
                   data-pay-btn 
                   data-cid="${clientInfo.client_id}" 
-                  data-cname="${clientInfo.client_name.replace(/"/g, '&quot;')}">💳 Crear Pago</button>
+                  data-cname="${clientInfo.client_name.replace(/"/g, '&quot;')}">Crear Pago</button>
         </div>
       </div>
       <div class="search-sessions-list">
@@ -680,7 +676,6 @@ class SessionsModernController {
     } else {
       document.getElementById('sessions-list').innerHTML = `
         <div class="empty-state">
-          <div class="empty-state-icon">🔍</div>
           <div class="empty-state-title">Escribe un nombre para buscar</div>
           <div class="empty-state-text">O selecciona una fecha para ver las citas del día.</div>
         </div>`;
@@ -1090,7 +1085,7 @@ class SessionsModernController {
     const form = card.querySelector(`[data-history-form="${sessionId}"]`);
     if (!form) return;
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = toDateValue();
     form.querySelector('[name="appointment_date"]').value = form.dataset.lastDate || today;
     form.querySelector('[name="start_time"]').value = form.dataset.lastStart || '10:00';
     form.querySelector('[name="end_time"]').value = form.dataset.lastEnd || '11:00';

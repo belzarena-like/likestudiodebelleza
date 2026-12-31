@@ -9,6 +9,7 @@
 
 /* Tabs Navigation */
 .tabs {
+    overflow-x: auto;
     display: flex;
     border-bottom: 1px solid var(--border);
     margin-bottom: 2rem;
@@ -16,7 +17,7 @@
 }
 
 .tab-btn {
-    padding: 0.75rem 1.5rem;
+    padding: 0.75rem 1rem;
     background: none;
     border: none;
     border-bottom: 3px solid transparent;
@@ -30,13 +31,13 @@
 }
 
 .tab-btn:hover {
-    background: rgba(124, 106, 247, 0.1);
+    background: var(--accent-soft);
 }
 
 .tab-btn.active {
     color: var(--accent);
     border-bottom-color: var(--accent);
-    background: rgba(124, 106, 247, 0.1);
+    background: var(--accent-soft);
 }
 
 .tab-content {
@@ -164,12 +165,12 @@
 
 .upload-area:hover {
     border-color: var(--accent);
-    background: rgba(124, 106, 247, 0.05);
+    background: var(--accent-soft);
 }
 
 .upload-area.dragover {
     border-color: var(--accent);
-    background: rgba(124, 106, 247, 0.1);
+    background: var(--accent-soft);
 }
 
 .upload-icon {
@@ -284,13 +285,6 @@
     font-size: 1rem;
 }
 
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
     .courses-grid,
@@ -321,39 +315,15 @@
 
 .status-active {
     background: rgba(52, 211, 153, 0.1);
-    color: #10b981;
+    color: var(--success);
 }
 
 .status-inactive {
     background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    color: var(--danger);
 }
 
 /* Action Buttons */
-.btn {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.2s;
-}
-
-.btn-primary {
-    background: var(--accent);
-    color: white;
-}
-
-.btn-secondary {
-    background: var(--bg-input);
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-}
-
-.btn-sm {
-    padding: 0.25rem 0.75rem;
-    font-size: 0.875rem;
-}
 
 /* Utility Classes */
 .mt-2 { margin-top: 0.5rem; }
@@ -454,7 +424,7 @@
 
 .upload-zone:hover, .upload-zone.dragover {
   border-color: var(--accent);
-  background: rgba(124, 106, 247, 0.06);
+  background: var(--accent-soft);
 }
 
 /* Empty state */
@@ -466,11 +436,6 @@
 }
 
 /* Danger button */
-.btn-danger {
-  background: rgba(248, 113, 113, 0.15);
-  color: var(--danger);
-  border: 1px solid rgba(248, 113, 113, 0.3);
-}
 
 /* Modal flex centering */
 .modal {

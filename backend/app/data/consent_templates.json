@@ -1,0 +1,1029 @@
+[
+  {
+    "slug": "micropigmentacion",
+    "name": "Micropigmentación",
+    "description": "Cejas, labios, ojos y areolas.",
+    "consent_type": "micropigmentation",
+    "content": {
+      "title": "Consentimiento informado de micropigmentacion",
+      "intro": "Documento legal de riesgos y consentimiento informado. Debe firmarse antes del procedimiento.",
+      "fields": [
+        {
+          "key": "full_name",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "id_number",
+          "label": "DNI / NIE",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "phone",
+          "label": "Teléfono",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "required": false
+        },
+        {
+          "key": "treatment_area",
+          "label": "Zona/s a tratar",
+          "type": "text",
+          "required": true,
+          "placeholder": "Ej.: cejas, labios, areola…"
+        },
+        {
+          "key": "medical_conditions",
+          "label": "Enfermedades, alergias, alteraciones de coagulación u otras condiciones relevantes",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "case_particularities",
+          "label": "Particularidades del caso",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "personalized_risks",
+          "label": "Riesgos personalizados informados",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nombre completo: {{full_name}}, con DNI / NIE {{id_number}}, teléfono {{phone}} y email {{email}}."
+        },
+        {
+          "type": "heading",
+          "text": "Consentimiento de Micropigmentación"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Consentimiento es un documento en el que se informa sobre todos los riesgos de la realización de una micropigmentación, y de que estos han sido correctamente entendidos. Adicionalmente la legislación actual exige que este documento esté firmado por el paciente y por el médico o terapeuta que le haya informado. Este documento debe ser firmado antes de que el procedimiento sea realizado. Contenido del Consentimiento:"
+        },
+        {
+          "type": "paragraph",
+          "text": "1.- El objetivo de la técnica es realizar un dibujo bajo la piel de los labios, cejas, contorno de ojos o disimular pequeñas manchas o rediseñar areolas mamarias. Se lleva a cabo perforando la piel e inyectando pigmentos. Tanto los pigmentos como los materiales desechables de un solo uso utilizados en LIKE Studio de Belleza cumplen la normativa vigente en materia de productos cosméticos. Los resultados se irán desvaneciendo gradualmente por causas diversas como la intensidad del color, una cosmética no apropiada, cuidados no adecuados y otras particularidades. Se trata de una práctica belicosa de la epidermis, en la que se pueden producir heridas y por lo tanto, se corren riesgos menores."
+        },
+        {
+          "type": "paragraph",
+          "text": "2. El técnico especialista me ha realizado una prueba de alergia y visagismo (diseño) previo al tratamiento, que he comprobado, estando conforme con el mismo, tanto con el color y la intensidad, como con la forma."
+        },
+        {
+          "type": "paragraph",
+          "text": "3.- Antes de comenzar el tratamiento, y una vez finalizado el mismo, se realizará una fotografía de la zona tratada que puede ser utilizada con fines didácticos o científicos."
+        },
+        {
+          "type": "paragraph",
+          "text": "4.- Si tiene algún tipo de enfermedad de la piel, alergias, problemas de coagulación, alergias etc.... es necesario, que antes de hacerse la micropigmentación consulte a profesionales médicos."
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "medical_conditions"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "5.- Se me advierte que después de la micropigmentación necesito que la zona esté siempre limpia, hidratada y desinfectada. El especialista le recomendará el producto que se deberá aplicar. Así como me advierte de la no exposición directa a la luz solar o rayos U.V.A. hasta que el técnico lo considere oportuno o hasta que la herida esté completamente cicatrizada. En caso de exposición solar deberá cubrir toda la zona con productos de pantalla total. No se puede hacer ningún tratamiento despigmentante, peeling, glicólico o tratamiento facial durante el periodo de cicatrización. El tratamiento no requiere ningún tipo de anestesia post tratamiento puesto que las molestias son mínimas."
+        },
+        {
+          "type": "paragraph",
+          "text": "6.- Las zonas a tratar son {{treatment_area}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "7.- Soy consciente de que existe una variabilidad individual en la respuesta a cualquier tratamiento y comprendo que a pesar de la adecuada elección del tratamiento y de su correcta realización pueden presentarse efectos no deseados, como hinchazón, enrojecimiento, escozor, descamación o ampollas en los días posteriores."
+        },
+        {
+          "type": "paragraph",
+          "text": "8.- Reconozco las siguientes particularidades que, en mi caso, el tratamiento de micropigmentación tiene y que expongo a continuación: {{case_particularities}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Asumo como míos los problemas derivados de un cuidado post tratamiento de micropigmentación no adecuado como consecuencia de las particularidades de mi caso, eximiendo al técnico especialista de los inconvenientes que puedan surgir. Se me informa nuevamente que en el caso de alguna complicación consulte a mi médico."
+        },
+        {
+          "type": "heading",
+          "text": "Consentimiento"
+        },
+        {
+          "type": "paragraph",
+          "text": "1. Por la presente autorizo la realización del procedimiento de MICROPIGMENTACIÓN."
+        },
+        {
+          "type": "check",
+          "key": "procedimiento",
+          "text": "Autorizo el procedimiento de micropigmentacion.",
+          "required": true
+        },
+        {
+          "type": "paragraph",
+          "text": "2. Doy el consentimiento para la administración de los anestésicos que se consideren necesarios o aconsejables."
+        },
+        {
+          "type": "check",
+          "key": "anestesia",
+          "text": "Acepto anestesia cuando sea necesario.",
+          "required": true
+        },
+        {
+          "type": "paragraph",
+          "text": "3. Doy fe de no haber omitido o alterado datos al exponer mi historial y antecedentes clínico quirúrgicos, especialmente los referidos a alergias y enfermedades o riesgos personales."
+        },
+        {
+          "type": "check",
+          "key": "historial",
+          "text": "Confirmo historial medico veraz y completo, sin omisiones.",
+          "required": true
+        },
+        {
+          "type": "paragraph",
+          "text": "4. Reconozco que no se me ha dado garantía por parte de cualquier persona en cuanto al resultado que puede ser obtenido."
+        },
+        {
+          "type": "check",
+          "key": "sin_garantias",
+          "text": "Entiendo que no hay garantia absoluta de resultado.",
+          "required": true
+        },
+        {
+          "type": "paragraph",
+          "text": "5. Me COMPROMETO a seguir fielmente, en la mejor de mis posibilidades, las instrucciones para antes, durante y después del tratamiento."
+        },
+        {
+          "type": "check",
+          "key": "cuidados",
+          "text": "Me comprometo a seguir fielmente cuidados antes, durante y despues.",
+          "required": true
+        },
+        {
+          "type": "paragraph",
+          "text": "7.- He podido aclarar todas mis dudas acerca de lo anteriormente expuesto y he entendido totally este DOCUMENTO DE CONSENTIMIENTO reafirmándome en todos y cada uno de sus puntos."
+        },
+        {
+          "type": "paragraph",
+          "text": "8. ME HA SIDO EXPLICADO DE FORMA COMPRENSIBLE:\nEL TRATAMIENTO CITADO ANTERIORMENTE O PROCEDIMIENTO A REALIZAR.\nLOS RIESGOS DEL PROCEDIMIENTO O TRATAMIENTO PROPUESTO."
+        },
+        {
+          "type": "paragraph",
+          "text": "9. He sido informado/a de mis riesgos personalizados: {{personalized_risks}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "DOY CONSENTIMIENTO AL TRATAMIENTO Y A LOS PUNTOS ARRIBA MENCIONADOS (1 a 9), HABIÉNDOME LEÍDO Y COMPRENDIDO EN LENGUAJE CLARO LA INFORMACIÓN DETALLADA EN ESTE CONSENTIMIENTO. SE ME HA PREGUNTADO SI DESEO UNA EXPLICACIÓN MÁS DETALLADA, PERO ESTOY SATISFECHO(A) CON LA EXPLICACIÓN Y NO DESEO MÁS INFORMACIÓN."
+        },
+        {
+          "type": "check",
+          "key": "comprension",
+          "text": "He leido y comprendido totalmente este documento.",
+          "required": true
+        },
+        {
+          "type": "heading",
+          "text": "AUTORIZACIÓN PARA EL USO DE IMÁGENES Y VIDEOS"
+        },
+        {
+          "type": "paragraph",
+          "text": "AUTORIZO:"
+        },
+        {
+          "type": "paragraph",
+          "text": "LIKE STUDIO DE BELLEZA - Y29793999W, para la captación, reproducción, y difusión de imágenes y vídeos sobre mi persona."
+        },
+        {
+          "type": "paragraph",
+          "text": "Autorizo la reproducción y difusión, a través de cualquier medio de reproducción, de las mencionadas imágenes y vídeos tomados."
+        },
+        {
+          "type": "paragraph",
+          "text": "Esa autorización y cesión de autorización, de contenido grabado y de mi imagen, de carácter gratuito, se hace al amparo de lo dispuesto en la Ley Orgánica 1/1982, de 5 de mayo, de protección civil del derecho al honor, a la intimidad personal y familiar y a la propia imagen, y la misma no está sometida a ningún plazo temporal, ni restringida al ámbito nacional de cualquier país."
+        },
+        {
+          "type": "paragraph",
+          "text": "Y para que así conste firmo la autorización."
+        },
+        {
+          "type": "check",
+          "key": "photos_allowed",
+          "text": "Autorizo fotografias pre y post tratamiento para fines clinicos/academicos.",
+          "required": false
+        },
+        {
+          "type": "check",
+          "key": "whatsapp",
+          "text": "Autorizo el envío de mensajes y WhatsApp.",
+          "required": false
+        }
+      ]
+    }
+  },
+  {
+    "slug": "capilar-condiciones",
+    "name": "Micropigmentación capilar · pagos y reservas",
+    "description": "Condiciones de pago, reservas y sesiones.",
+    "consent_type": "micropigmentation_capilar",
+    "content": {
+      "title": "Condiciones de pago y politica de reservas",
+      "intro": "Tratamiento: Micropigmentacion capilar.",
+      "fields": [
+        {
+          "key": "full_name",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "id_number",
+          "label": "DNI / NIE",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "phone",
+          "label": "Teléfono",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "key": "total_amount",
+          "label": "Valor total del tratamiento (€)",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "reserve_amount",
+          "label": "Reserva (€)",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "planned_sessions",
+          "label": "Número de sesiones",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "payment_terms",
+          "label": "Condiciones de pago (resumen)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Ej.: reserva + resto en sesiones"
+        },
+        {
+          "key": "payments",
+          "label": "Detalle de pagos (una línea por pago: fecha | valor | método)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "2026-03-06 | 200 | efectivo"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nombre: {{full_name}}, con DNI / NIE {{id_number}} y teléfono {{phone}}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Valor total del tratamiento: {{total_amount}} €. Reserva: {{reserve_amount}} €. Número de sesiones: {{planned_sessions}}."
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "payment_terms",
+            "payments"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Condiciones de Pago y Política de Reservas"
+        },
+        {
+          "type": "paragraph",
+          "text": "1. Reservas y Cancelaciones"
+        },
+        {
+          "type": "paragraph",
+          "text": "Para garantizar una correcta organización y atención, toda cita debe ser cancelada o reprogramada con al menos 48 horas de antelación."
+        },
+        {
+          "type": "paragraph",
+          "text": "En caso de no asistir a la cita sin previo aviso dentro del plazo estipulado, se aplicará un cargo adicional de 150€ al valor total del tratamiento."
+        },
+        {
+          "type": "check",
+          "key": "reservas_cancelaciones",
+          "text": "Entiendo y acepto reservas/cancelaciones (48h y cargo adicional).",
+          "required": true
+        },
+        {
+          "type": "paragraph",
+          "text": "2. Caducidad del Bono"
+        },
+        {
+          "type": "paragraph",
+          "text": "El bono adquirido para el tratamiento tiene una validez de 6 meses desde la fecha de LA RESERVA."
+        },
+        {
+          "type": "paragraph",
+          "text": "Una vez superado este plazo, la reserva se perderá automáticamente, sin derecho a reembolso."
+        },
+        {
+          "type": "check",
+          "key": "caducidad_bono",
+          "text": "Entiendo y acepto la caducidad del bono a 6 meses.",
+          "required": true
+        },
+        {
+          "type": "paragraph",
+          "text": "3. Intervalo entre Sesiones"
+        },
+        {
+          "type": "paragraph",
+          "text": "Las sesiones del tratamiento deberán realizarse con un mínimo de 15 días y un máximo de 30 días entre cada una. (con 15 días de bonus)"
+        },
+        {
+          "type": "check",
+          "key": "intervalo_sesiones",
+          "text": "Entiendo y acepto el intervalo entre sesiones (15-30 dias).",
+          "required": true
+        },
+        {
+          "type": "check",
+          "key": "whatsapp",
+          "text": "Autorizo el envío de mensajes y WhatsApp.",
+          "required": false
+        }
+      ]
+    }
+  },
+  {
+    "slug": "estetico",
+    "name": "Ficha estética corporal",
+    "description": "Antecedentes, estilo de vida y política de citas.",
+    "consent_type": "aesthetic_treatment",
+    "content": {
+      "title": "Ficha de tratamiento estetico corporal",
+      "intro": "Incluye antecedentes, estilo de vida y politica de citas/bonos para registrar el tratamiento de forma estructurada.",
+      "fields": [
+        {
+          "key": "full_name",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "id_number",
+          "label": "DNI / NIE",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "phone",
+          "label": "Teléfono",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "required": false
+        },
+        {
+          "key": "age",
+          "label": "Edad",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "profession",
+          "label": "Profesión",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "children",
+          "label": "Hijos",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "conditions",
+          "label": "Condiciones relevantes",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            {
+              "value": "dermatitis",
+              "label": "Dermatitis"
+            },
+            {
+              "value": "cirugias",
+              "label": "Cirugías previas"
+            },
+            {
+              "value": "embarazo",
+              "label": "Embarazo"
+            },
+            {
+              "value": "hepatitis",
+              "label": "Hepatitis"
+            },
+            {
+              "value": "cardiaco",
+              "label": "Problemas cardíacos"
+            },
+            {
+              "value": "cancer",
+              "label": "Cáncer"
+            },
+            {
+              "value": "diabetes",
+              "label": "Diabetes"
+            },
+            {
+              "value": "fracturas",
+              "label": "Fracturas"
+            },
+            {
+              "value": "implantes",
+              "label": "Implantes metálicos"
+            }
+          ]
+        },
+        {
+          "key": "history",
+          "label": "Antecedentes personales",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "lifestyle",
+          "label": "Modo de vida",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "active",
+              "label": "Activa"
+            },
+            {
+              "value": "sedentary",
+              "label": "Sedentaria"
+            }
+          ]
+        },
+        {
+          "key": "sleep_quality",
+          "label": "Calidad del sueño",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "good",
+              "label": "Buena"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "bad",
+              "label": "Mala"
+            }
+          ]
+        },
+        {
+          "key": "smoking",
+          "label": "Fuma",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Sí"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "occasional",
+              "label": "Ocasionalmente"
+            }
+          ]
+        },
+        {
+          "key": "alcohol",
+          "label": "Alcohol",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Sí"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "occasional",
+              "label": "Ocasionalmente"
+            }
+          ]
+        },
+        {
+          "key": "sports",
+          "label": "Deportes practicados",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "treatment",
+          "label": "Tratamiento",
+          "type": "service",
+          "required": true
+        },
+        {
+          "key": "planned_sessions",
+          "label": "Número de sesiones",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "observations",
+          "label": "Observaciones generales",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nombre completo: {{full_name}}, con DNI / NIE {{id_number}}, teléfono {{phone}} y email {{email}}."
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "age",
+            "profession",
+            "children"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Texto informativo para lectura previa"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "La persona usuaria declara que los datos personales y antecedentes aportados son veraces y completos.",
+            "Se informa sobre la necesidad de comunicar enfermedades previas, alergias, embarazo, patologias cardiacas, diabetes, hepatitis, implantes metalicos, cirugias u otras condiciones relevantes.",
+            "El tratamiento y numero de sesiones se definen segun valoracion profesional y evolucion individual, pudiendo requerir ajustes.",
+            "Si no se presenta a la cita, o no cancela con al menos 24 horas de antelacion, se registrara como cita perdida.",
+            "Los bonos tienen una caducidad de 6 meses desde la fecha de compra y no se aceptan una vez caducados.",
+            "La solicitud de citas, cambios o cancelaciones se realiza por WhatsApp oficial del centro."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Antecedentes"
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "conditions",
+            "history"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Estilo de vida"
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "lifestyle",
+            "sleep_quality",
+            "smoking",
+            "alcohol",
+            "sports"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Tratamiento"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tratamiento: {{treatment}}. Número de sesiones: {{planned_sessions}}."
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "observations"
+          ]
+        },
+        {
+          "type": "check",
+          "key": "appointment_policy_accepted",
+          "text": "Entiendo la politica: cita perdida sin aviso 24h y bonos con caducidad de 6 meses.",
+          "required": true
+        },
+        {
+          "type": "check",
+          "key": "whatsapp",
+          "text": "Autorizo el envío de mensajes y WhatsApp.",
+          "required": false
+        }
+      ]
+    }
+  },
+  {
+    "slug": "laser-depilacion",
+    "name": "Depilación láser",
+    "description": "Riesgos, contraindicaciones y cuidados.",
+    "consent_type": "laser",
+    "content": {
+      "title": "Consentimiento informado para depilacion laser",
+      "intro": "Lectura obligatoria previa al tratamiento. La firma confirma comprension y autorizacion.",
+      "fields": [
+        {
+          "key": "full_name",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "id_number",
+          "label": "DNI / NIE",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "phone",
+          "label": "Teléfono",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "required": false
+        },
+        {
+          "key": "birth_date",
+          "label": "Fecha de nacimiento",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "treatment",
+          "label": "Tratamiento",
+          "type": "service",
+          "required": true
+        },
+        {
+          "key": "treatment_area",
+          "label": "Zona/s a tratar",
+          "type": "text",
+          "required": true,
+          "placeholder": "Ej.: axilas, ingles, piernas…"
+        },
+        {
+          "key": "planned_sessions",
+          "label": "Sesiones estimadas",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "medical_conditions",
+          "label": "Antecedentes, medicación o contraindicaciones relevantes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nombre completo: {{full_name}}, con DNI / NIE {{id_number}}, teléfono {{phone}} y email {{email}}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fecha de nacimiento: {{birth_date}}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tratamiento: {{treatment}}. Zona/s a tratar: {{treatment_area}}. Sesiones estimadas: {{planned_sessions}}."
+        },
+        {
+          "type": "heading",
+          "text": "Texto de consentimiento para lectura previa"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "La depilacion laser produce calentamiento selectivo del foliculo piloso para disminuir progresivamente el vello sin afectar tejidos circundantes.",
+            "El numero de sesiones varia segun fototipo de piel, color/grosor del vello y zona tratada; en algunos casos pueden requerirse sesiones adicionales.",
+            "No se garantiza eliminacion total del vello ni un resultado identico en todas las personas.",
+            "Pueden aparecer efectos secundarios transitorios: enrojecimiento, edema, irritacion, escozor, quemazon leve o alteraciones pigmentarias temporales.",
+            "Existen contraindicaciones y factores de riesgo que deben informarse previamente: embarazo/lactancia, herpes activo, tratamientos fotosensibilizantes, patologias cutaneas, cicatrizaciones anormales, exposicion solar reciente, entre otros.",
+            "Se deben seguir estrictamente las indicaciones antes, durante y despues del tratamiento, incluyendo fotoproteccion y evitar radiacion UVA en la zona tratada.",
+            "La persona usuaria declara que no oculta datos clinicos relevantes y entiende su derecho a rechazar o revocar este consentimiento.",
+            "Se autoriza la toma de fotografias clinicas de seguimiento cuando proceda, con tratamiento confidencial de la informacion."
+          ]
+        },
+        {
+          "type": "check",
+          "key": "riesgos",
+          "text": "Confirmo que comprendo riesgos y posibles efectos secundarios.",
+          "required": true
+        },
+        {
+          "type": "check",
+          "key": "sin_garantia",
+          "text": "Entiendo que no existe garantia absoluta de resultado.",
+          "required": true
+        },
+        {
+          "type": "heading",
+          "text": "Contraindicaciones (informacion que debe aportar el cliente)"
+        },
+        {
+          "type": "paragraph",
+          "text": "El tratamiento no se recomienda si la persona presenta alguna de las siguientes condiciones:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Enfermedades de piel en la zona (psoriasis, dermatitis activa, queratosis, infecciones, verrugas u otras).",
+            "Tendencia a formacion de queloides.",
+            "Uso de medicacion fotosensibilizante o anticoagulantes sin supervision medica.",
+            "Embarazo o lactancia.",
+            "Problemas medicos importantes (por ejemplo diabetes o problemas inmunitarios) que afecten la cicatrizacion.",
+            "Exposicion solar intensa o radiacion UV reciente en la zona a tratar."
+          ]
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "medical_conditions"
+          ]
+        },
+        {
+          "type": "check",
+          "key": "contraindicaciones",
+          "text": "Declaro que informo contraindicaciones y datos medicos relevantes.",
+          "required": true
+        },
+        {
+          "type": "heading",
+          "text": "Cuidados previos al tratamiento"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "No exponer la zona al sol al menos 5 dias antes del tratamiento.",
+            "No usar autobronceadores.",
+            "Evitar sensibilidad o irritacion por productos fuertes o exfoliaciones en dias previos.",
+            "Informar alergias, tratamiento medico actual y cualquier condicion relevante."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Cuidados posteriores y seguimiento"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Mantener la zona limpia y seca.",
+            "Aplicar cremas o productos indicados durante el periodo de curacion.",
+            "Evitar exposicion solar directa y usar protector solar de alto factor.",
+            "No arrancar costras si aparecen.",
+            "Asistir a las sesiones de seguimiento programadas."
+          ]
+        },
+        {
+          "type": "check",
+          "key": "cuidados",
+          "text": "Me comprometo a seguir los cuidados y fotoproteccion indicados.",
+          "required": true
+        },
+        {
+          "type": "heading",
+          "text": "Declaracion final de consentimiento"
+        },
+        {
+          "type": "paragraph",
+          "text": "Declaro que he leido este documento, que se me ha explicado el tratamiento, sus riesgos, beneficios y alternativas, y que he tenido oportunidad de hacer preguntas, las cuales han sido respondidas satisfactoriamente."
+        },
+        {
+          "type": "paragraph",
+          "text": "Autorizo que el tratamiento descrito sea realizado por Like Studio Academy."
+        },
+        {
+          "type": "check",
+          "key": "revocacion",
+          "text": "Conozco mi derecho a rechazar o revocar este consentimiento.",
+          "required": true
+        },
+        {
+          "type": "check",
+          "key": "photos_allowed",
+          "text": "Autorizo fotografias clinicas de seguimiento.",
+          "required": false
+        },
+        {
+          "type": "check",
+          "key": "whatsapp",
+          "text": "Autorizo el envío de mensajes y WhatsApp.",
+          "required": false
+        }
+      ]
+    }
+  },
+  {
+    "slug": "laser-eliminacion",
+    "name": "Eliminación de tatuaje / micropigmentación",
+    "description": "Eliminación de pigmento con láser.",
+    "consent_type": "laser",
+    "content": {
+      "title": "Consentimiento informado para eliminacion de tatuaje / micropigmentacion con laser",
+      "intro": "Lectura obligatoria previa al tratamiento. La firma confirma comprension y autorizacion.",
+      "fields": [
+        {
+          "key": "full_name",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "id_number",
+          "label": "DNI / NIE",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "phone",
+          "label": "Teléfono",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "required": false
+        },
+        {
+          "key": "age",
+          "label": "Edad",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "treatment",
+          "label": "Tratamiento",
+          "type": "service",
+          "required": true
+        },
+        {
+          "key": "treatment_area",
+          "label": "Zona/s a tratar",
+          "type": "text",
+          "required": true,
+          "placeholder": "Ej.: ceja derecha, antebrazo…"
+        },
+        {
+          "key": "laser_type",
+          "label": "Tipo de láser",
+          "type": "text",
+          "required": false,
+          "placeholder": "Ej.: Q-Switched"
+        },
+        {
+          "key": "planned_sessions",
+          "label": "Sesiones estimadas",
+          "type": "number",
+          "required": false,
+          "placeholder": "5-10"
+        },
+        {
+          "key": "medical_conditions",
+          "label": "Alergias, antecedentes y observaciones relevantes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nombre completo: {{full_name}}, con DNI / NIE {{id_number}}, teléfono {{phone}} y email {{email}}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Edad: {{age}}."
+        },
+        {
+          "type": "heading",
+          "text": "Descripcion del tratamiento"
+        },
+        {
+          "type": "paragraph",
+          "text": "El objetivo del tratamiento es la eliminacion total o parcial de tatuajes o micropigmentaciones mediante tecnicas laser. Se utilizara un tipo de laser adecuado al color y tipo de pigmento. Se estima un numero de sesiones aproximado de 5 a 10, con intervalos de al menos 6 a 7 semanas entre sesiones."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tratamiento: {{treatment}}. Zona a tratar: {{treatment_area}}. Tipo de láser: {{laser_type}}. Sesiones estimadas: {{planned_sessions}}."
+        },
+        {
+          "type": "heading",
+          "text": "Beneficios esperados"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Reduccion visible del pigmento del tatuaje o micropigmentacion.",
+            "Mejora estetica de la zona tratada."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Riesgos y complicaciones posibles"
+        },
+        {
+          "type": "paragraph",
+          "text": "La persona usuaria declara que ha sido informada de forma clara y suficiente de los siguientes riesgos y los acepta:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Enrojecimiento, hinchazon, ampollas o costras en la zona tratada.",
+            "Molestias o dolor durante y despues de la sesion.",
+            "Cambios de color en la piel (hipopigmentacion o hiperpigmentacion), temporales y en casos excepcionales permanentes.",
+            "Cicatrices o marcas si no se siguen correctamente los cuidados posteriores.",
+            "Posible sangrado leve.",
+            "Infecciones si no se mantiene limpia la zona o no se siguen las indicaciones post-tratamiento.",
+            "No se garantiza eliminacion completa del pigmento."
+          ]
+        },
+        {
+          "type": "check",
+          "key": "riesgos",
+          "text": "Entiendo y acepto los riesgos y complicaciones posibles.",
+          "required": true
+        },
+        {
+          "type": "check",
+          "key": "sin_garantia",
+          "text": "Entiendo que no se garantiza la eliminacion completa del pigmento.",
+          "required": true
+        },
+        {
+          "type": "fields",
+          "keys": [
+            "medical_conditions"
+          ]
+        },
+        {
+          "type": "check",
+          "key": "cuidados",
+          "text": "Me comprometo a seguir cuidados e indicaciones post-tratamiento.",
+          "required": true
+        },
+        {
+          "type": "check",
+          "key": "preguntas",
+          "text": "He podido realizar preguntas y he recibido respuesta satisfactoria.",
+          "required": true
+        },
+        {
+          "type": "check",
+          "key": "whatsapp",
+          "text": "Autorizo el envío de mensajes y WhatsApp.",
+          "required": false
+        }
+      ]
+    }
+  }
+]

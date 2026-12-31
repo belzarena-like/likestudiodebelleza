@@ -1,0 +1,86 @@
+/* tokens.css — the only place where colours, sizes and spacing are defined.
+   Loaded first on every page, public and admin. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from back to front */
+  --bg: #0f1115;
+  --bg-secondary: #13161c;
+  --bg-card: #181b22;
+  --bg-card-hover: #1f232c;
+  --bg-input: #12151b;
+  --bg-hover: #232833;
+
+  /* Lines */
+  --border: #2a2f3a;
+  --border-strong: #3c4351;
+
+  /* Text */
+  --text: #eceef2;
+  --text-secondary: #a8b0bf;
+  --text-muted: #8b94a5;
+
+  /* Brand rose: public site */
+  --brand: #ff7391;
+  --brand-fill: #d42f5b;
+  --brand-fill-hover: #e23d69;
+  --brand-soft: rgba(255, 115, 145, 0.13);
+
+  /* Accent: what buttons, links and focus use. Admin overrides it with violet. */
+  --accent: var(--brand);
+  --accent-fill: var(--brand-fill);
+  --accent-fill-hover: var(--brand-fill-hover);
+  --accent-soft: var(--brand-soft);
+
+  /* Status */
+  --success: #4ccb93;
+  --success-soft: rgba(76, 203, 147, 0.14);
+  --warning: #f0b849;
+  --warning-soft: rgba(240, 184, 73, 0.14);
+  --danger: #f58585;
+  --danger-soft: rgba(245, 133, 133, 0.13);
+  --info: #7fb2f5;
+  --info-soft: rgba(127, 178, 245, 0.14);
+  --whatsapp: #1c8a4c;
+
+  /* Paper: legal documents are read, signed and printed on white */
+  --paper: #ffffff;
+  --paper-ink: #23262d;
+  --paper-muted: #646b78;
+  --paper-line: #dfe2e8;
+  --paper-field: #f3f1fd;
+  --paper-accent: #5b46d6;
+  --paper-danger: #b8324f;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-btn: 10px;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+
+  /* Controls */
+  --ui-control-height: 42px;
+  --ui-control-height-sm: 36px;
+  --ui-motion-fast: 160ms ease;
+  --sidebar-width: 248px;
+
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  /* Names used by the older page styles */
+  --bg-primary: var(--bg);
+  --bg-main: var(--bg-input);
+  --bg-header: var(--bg-secondary);
+  --card: var(--bg-card);
+  --line: var(--border);
+  --border-color: var(--border);
+  --border-hover: var(--border-strong);
+  --text-primary: var(--text);
+  --muted: var(--text-secondary);
+  --accent-color: var(--accent);
+  --accent-hover: var(--accent-fill-hover);
+  --ring: var(--accent-soft);
+  --ui-radius-control: var(--radius-sm);
+}

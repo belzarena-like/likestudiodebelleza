@@ -7,16 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/components.css" />
   <link rel="stylesheet" href="../css/admin-common.css" />
   <link rel="stylesheet" href="../css/menu-component.css" />
 </head>
 <body>
-  <!-- Menu will be automatically rendered here by the component -->
   <header class="topbar"></header>
 
   <main class="admin-page-main">
-    <p class="page-eyebrow">Panel Admin</p>
     <h1 class="page-title">Servicios</h1>
     <p class="page-subtitle">Gestiona los tratamientos disponibles para reservas.</p>
 
@@ -70,7 +69,7 @@
     <div class="modal-card modal-brand" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <h2 class="modal-title" id="modal-title">Nuevo servicio</h2>
-        <button id="modal-close" class="btn btn-secondary btn-sm" type="button">✕ Cerrar</button>
+        <button id="modal-close" class="btn btn-secondary btn-sm" type="button">Cerrar</button>
       </div>
       <form id="service-form" class="form-grid">
         <input type="hidden" id="f-id" />
@@ -108,7 +107,6 @@
   <script src="../static/js/app-config.js"></script>
   <script src="../static/js/admin-auth.js"></script>
   <script src="../static/js/admin-api.js"></script>
-  <script src="../static/js/site.js"></script>
   <script src="../static/js/menu-component.js"></script>
   <script type="module" src="js/services.js" defer></script>
 </body>

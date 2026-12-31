@@ -1,291 +1,171 @@
 /**
- * Menu Component - Reusable navigation menu for Like Studio
- * Supports both public and admin menus with grouped navigation
+ * Navigation for every page. Fills <header class="topbar"></header>:
+ * a top bar on the public site, a sidebar in the admin.
  */
-
-(function() {
+(function () {
   'use strict';
 
-  // Menu configurations
-  const MENU_CONFIGS = {
+  const WHATSAPP = 'https://api.whatsapp.com/send?phone=34603749744&text=Hola,%20quiero%20reservar%20una%20cita';
+
+  const MENUS = {
     public: {
-      brand: {
-        href: 'index.html',
-        logo: 'assets/imgs/logo.png',
-        text: 'Studio Academy'
-      },
-      items: [
-        { label: 'Inicio', href: 'index.html' },
-        { label: 'Servicios', href: 'servicios.html' },
-        { label: 'Reserva online', href: 'reserva.html' },
-        { label: 'Galeria', href: 'gallery.html' },
-        { label: 'Instagram', href: 'index.html#instagram' },
-        { label: 'Academia', href: 'index.html#academy' },
-        { label: 'Contacto', href: 'index.html#contact' },
-        { label: 'Aviso Legal', href: 'aviso-legal.html' },
-        { 
-          label: 'WhatsApp', 
-          href: 'https://api.whatsapp.com/send?phone=34603749744&text=Hola,%20quiero%20reservar%20una%20cita',
-          class: 'btn btn-sm',
-          target: '_blank'
-        }
-      ]
-    },
-    admin: {
-      brand: {
-        href: 'index.html',
-        logo: '../assets/imgs/logo.png',
-        text: 'Admin'
-      },
+      root: '',
+      brand: 'Like Studio Academy',
       groups: [
         {
-          label: 'Gestión',
           items: [
-            { label: 'Consentimientos', href: 'index.html' },
-            { label: 'Clientes', href: 'clients.html' },
-            { label: 'Sesiones', href: 'sessions.html' },
-            { label: 'Agenda', href: 'booking-draft.html' },
-            { label: 'Pagos', href: 'payments.html' },
-            { label: '💬 WhatsApp Chat', href: 'whatsapp-chat.html' }
-          ]
+            { label: 'Inicio', href: 'index.html' },
+            { label: 'Servicios', href: 'servicios.html' },
+            { label: 'Galería', href: 'gallery.html' },
+            { label: 'Academia', href: 'index.html#academy' },
+            { label: 'Contacto', href: 'index.html#contact' },
+            { label: 'WhatsApp', href: WHATSAPP, external: true },
+            { label: 'Reservar cita', href: 'reserva.html', className: 'btn btn-sm' },
+          ],
+        },
+      ],
+    },
+    admin: {
+      root: '../',
+      brand: 'Like Studio',
+      groups: [
+        {
+          label: 'Día a día',
+          items: [
+            { label: 'Agenda', href: 'booking-draft.html', icon: 'calendar' },
+            { label: 'Clientes', href: 'clients.html', icon: 'users' },
+            { label: 'Sesiones', href: 'sessions.html', icon: 'sparkle' },
+            { label: 'Pagos', href: 'payments.html', icon: 'card' },
+            { label: 'WhatsApp', href: 'whatsapp-chat.html', icon: 'chat' },
+          ],
+        },
+        {
+          label: 'Consentimientos',
+          items: [
+            {
+              label: 'Firmados',
+              href: 'index.html',
+              icon: 'signature',
+              also: ['consent-selector.html', 'consent-form.html', 'consent-view.html'],
+            },
+            {
+              label: 'Plantillas',
+              href: 'consent-templates.html',
+              icon: 'template',
+              also: ['consent-template-editor.html'],
+            },
+          ],
         },
         {
           label: 'Configuración',
           items: [
-            { label: 'Servicios', href: 'services.html' },
-            { label: 'Horario', href: 'working-hours.html' },
-            { label: 'Ajustes & WhatsApp', href: 'settings.html' }
-          ]
+            { label: 'Servicios', href: 'services.html', icon: 'list' },
+            { label: 'Horario', href: 'working-hours.html', icon: 'clock' },
+            { label: 'Automatizaciones', href: 'whatsapp-automations.html', icon: 'bolt' },
+            { label: 'Ajustes', href: 'settings.html', icon: 'settings' },
+          ],
         },
         {
           label: 'Herramientas',
           items: [
-            { label: '🤖 Automatizaciones WA', href: 'whatsapp-automations.html' },
-            { label: 'Generador QR', href: 'qr-generator.html' },
-            { label: 'Videos', href: 'videos.html' },
-            { label: 'Formación', href: 'training.html' }
-          ]
-        }
+            { label: 'Generador QR', href: 'qr-generator.html', icon: 'qr' },
+            { label: 'Vídeos', href: 'videos.html', icon: 'video' },
+            { label: 'Formación', href: 'training.html', icon: 'book' },
+          ],
+        },
       ],
-
       footer: [
-        { label: 'Web pública', href: '../index.html' },
-        { 
-          label: 'Cerrar sesión', 
-          href: '#', 
-          onclick: 'likestudioAdminLogout(); return false;' 
-        }
-      ]
-    }
+        { label: 'Web pública', href: '../index.html', icon: 'globe' },
+        { label: 'Cerrar sesión', href: '#', icon: 'logout', action: 'logout' },
+      ],
+    },
   };
 
-  /**
-   * Renders the menu component
-   * @param {string} type - 'public' or 'admin'
-   * @param {HTMLElement} container - Container element for the menu
-   */
-  function renderMenu(type, container) {
-    if (!container) {
-      console.error('Menu container not found');
-      return;
+  function icon(name, root) {
+    return `<svg class="icon" aria-hidden="true"><use href="${root}assets/icons.svg#${name}"></use></svg>`;
+  }
+
+  function link(item, menu, page) {
+    const isCurrent = item.href === page || (item.also || []).includes(page);
+    const attributes = [
+      `href="${item.href}"`,
+      item.className ? `class="${item.className}"` : '',
+      item.external ? 'target="_blank" rel="noreferrer"' : '',
+      item.action ? `data-action="${item.action}"` : '',
+      isCurrent ? 'aria-current="page"' : '',
+    ];
+    return `<a ${attributes.filter(Boolean).join(' ')}>${item.icon ? icon(item.icon, menu.root) : ''}${item.label}</a>`;
+  }
+
+  function render(type, header) {
+    const menu = MENUS[type];
+    const page = window.location.pathname.split('/').pop() || 'index.html';
+    const links = (items) => items.map((item) => link(item, menu, page)).join('');
+
+    const groups = menu.groups.map((group) => (group.label
+      ? `<div class="menu-group"><p class="menu-group-label">${group.label}</p>${links(group.items)}</div>`
+      : links(group.items)));
+    const footer = menu.footer ? `<div class="menu-footer">${links(menu.footer)}</div>` : '';
+
+    header.innerHTML = `
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="${menu.root}assets/imgs/logo.png" alt="" />
+        <span>${menu.brand}</span>
+      </a>
+      <button class="menu-toggle btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="site-menu">
+        ${icon('menu', menu.root)} Menú
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Principal">${groups.join('')}${footer}</nav>`;
+
+    if (type === 'admin') {
+      header.classList.add('is-admin');
+      document.body.classList.add('has-sidebar');
+    }
+    wire(header);
+  }
+
+  function wire(header) {
+    const toggle = header.querySelector('.menu-toggle');
+    const nav = header.querySelector('.menu');
+
+    function setOpen(open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
     }
 
-    const config = MENU_CONFIGS[type];
-    if (!config) {
-      console.error(`Invalid menu type: ${type}`);
-      return;
-    }
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
 
-    // Clear existing content
-    container.innerHTML = '';
-
-    // Create brand
-    const brand = document.createElement('a');
-    brand.className = 'brand';
-    brand.href = config.brand.href;
-    
-    if (config.brand.logo) {
-      const logo = document.createElement('img');
-      logo.className = 'brand-logo';
-      logo.src = config.brand.logo;
-      logo.alt = 'Like Studio logo';
-      brand.appendChild(logo);
-    }
-    
-    const brandText = document.createElement('span');
-    brandText.textContent = config.brand.text;
-    brand.appendChild(brandText);
-    container.appendChild(brand);
-
-    // Create menu toggle button
-    const menuToggle = document.createElement('button');
-    menuToggle.className = 'menu-toggle';
-    menuToggle.type = 'button';
-    menuToggle.setAttribute('aria-label', 'Abrir menu');
-    menuToggle.setAttribute('data-menu-toggle', '');
-    menuToggle.textContent = 'Menu';
-    container.appendChild(menuToggle);
-
-    // Create nav element
-    const nav = document.createElement('nav');
-    nav.className = 'menu';
-    nav.setAttribute('data-menu', '');
-
-    if (type === 'public') {
-      // Simple flat menu for public
-      config.items.forEach(item => {
-        const link = createLink(item);
-        nav.appendChild(link);
-      });
-    } else if (type === 'admin') {
-      // Grouped menu for admin with collapsible groups
-      config.groups.forEach((group, index) => {
-        const groupDiv = document.createElement('div');
-        groupDiv.className = 'menu-group';
-        groupDiv.setAttribute('data-group-index', index);
-
-        const groupHeader = document.createElement('button');
-        groupHeader.className = 'menu-group-header';
-        groupHeader.type = 'button';
-        groupHeader.setAttribute('aria-expanded', 'true');
-        
-        const groupLabel = document.createElement('span');
-        groupLabel.className = 'menu-group-label';
-        groupLabel.textContent = group.label;
-        
-        const groupIcon = document.createElement('span');
-        groupIcon.className = 'menu-group-icon';
-        groupIcon.textContent = '▼';
-        
-        groupHeader.appendChild(groupLabel);
-        groupHeader.appendChild(groupIcon);
-        groupDiv.appendChild(groupHeader);
-
-        const groupItems = document.createElement('div');
-        groupItems.className = 'menu-group-items';
-        
-        group.items.forEach(item => {
-          const link = createLink(item);
-          groupItems.appendChild(link);
-        });
-
-        groupDiv.appendChild(groupItems);
-        nav.appendChild(groupDiv);
-
-        // Add click handler for group toggle
-        groupHeader.addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleGroup(groupDiv, groupHeader, groupIcon);
-        });
-      });
-
-      // Add footer items
-      if (config.footer) {
-        const separator = document.createElement('div');
-        separator.className = 'menu-separator';
-        nav.appendChild(separator);
-
-        config.footer.forEach(item => {
-          const link = createLink(item);
-          nav.appendChild(link);
-        });
+    nav.addEventListener('click', (event) => {
+      const target = event.target.closest('a');
+      if (!target) return;
+      if (target.dataset.action === 'logout') {
+        event.preventDefault();
+        window.likestudioAdminLogout();
       }
-    }
-
-    container.appendChild(nav);
-
-    // Setup menu toggle functionality
-    setupMenuToggle(menuToggle, nav);
-  }
-
-  /**
-   * Creates a link element from item config
-   */
-  function createLink(item) {
-    const link = document.createElement('a');
-    link.href = item.href;
-    link.textContent = item.label;
-    
-    if (item.class) {
-      link.className = item.class;
-    }
-    
-    if (item.target) {
-      link.target = item.target;
-      link.rel = 'noreferrer';
-    }
-    
-    if (item.onclick) {
-      link.setAttribute('onclick', item.onclick);
-    }
-    
-    return link;
-  }
-
-  /**
-   * Toggles a menu group open/closed
-   */
-  function toggleGroup(groupDiv, groupHeader, groupIcon) {
-    const isExpanded = groupHeader.getAttribute('aria-expanded') === 'true';
-    
-    if (isExpanded) {
-      groupDiv.classList.add('collapsed');
-      groupHeader.setAttribute('aria-expanded', 'false');
-      groupIcon.textContent = '▶';
-    } else {
-      groupDiv.classList.remove('collapsed');
-      groupHeader.setAttribute('aria-expanded', 'true');
-      groupIcon.textContent = '▼';
-    }
-  }
-
-  /**
-   * Sets up menu toggle functionality
-   */
-  function setupMenuToggle(toggle, menu) {
-    toggle.addEventListener('click', () => {
-      menu.classList.toggle('is-open');
+      setOpen(false);
     });
 
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!toggle.contains(e.target) && !menu.contains(e.target)) {
-        menu.classList.remove('is-open');
-      }
+    document.addEventListener('click', (event) => {
+      if (!header.contains(event.target)) setOpen(false);
     });
 
-    // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        menu.classList.remove('is-open');
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
       }
     });
   }
 
-  /**
-   * Initialize menu on page load
-   */
   function init() {
-    const header = document.querySelector('.topbar');
-    if (!header) return;
-
-    // Determine menu type based on page location
-    const isAdmin = window.location.pathname.includes('/admin/');
-    const menuType = isAdmin ? 'admin' : 'public';
-
-    renderMenu(menuType, header);
+    const header = document.querySelector('header.topbar');
+    if (!header || header.children.length) return;
+    render(window.location.pathname.includes('/admin/') ? 'admin' : 'public', header);
   }
 
-  // Auto-initialize when DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-
-  // Export for manual initialization if needed
-  window.LikeStudioMenu = {
-    render: renderMenu,
-    configs: MENU_CONFIGS
-  };
 })();

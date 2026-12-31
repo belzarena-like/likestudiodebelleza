@@ -4,81 +4,15 @@
 
 /* ── Booking card ─────────────────────────────────────────────────── */
 .booking-card {
-  background: #0f141d;
+  background: var(--bg-secondary);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px;
 }
 
 /* ── Modal ────────────────────────────────────────────────────────── */
-body.modal-open {
-  overflow: hidden;
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(8, 12, 18, 0.8);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 50;
-}
-
-.modal-overlay.is-open {
-  display: flex;
-}
-
-.modal-card {
-  width: min(720px, 100%);
-  background: #0f141d;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px;
-  max-height: calc(100vh - 32px);
-  overflow: auto;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-}
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 12px;
-}
-
-.btn-danger {
-  border-color: rgba(255, 77, 109, 0.4);
-  color: #ff8aa0;
-}
-
-.btn-danger:hover {
-  background: rgba(255, 77, 109, 0.12);
-}
 
 /* ── Toolbar ──────────────────────────────────────────────────────── */
-.toolbar-filters select,
-.toolbar-filters input {
-  height: 36px;
-  padding: 0 0.75rem;
-  font-size: 0.875rem;
-  border-radius: 8px;
-  background: #171d28;
-  border: 1px solid #2f3a4f;
-  color: var(--text);
-  font-family: inherit;
-  width: 100%;
-}
-
-.toolbar-filters select:focus,
-.toolbar-filters input:focus {
-  outline: 2px solid var(--ring);
-  border-color: var(--brand);
-}
 
 .scheduler-toolbar {
   display: flex;
@@ -117,11 +51,11 @@ body.modal-open {
 
 .toolbar-range {
   font-weight: 700;
-  color: #dbe4f5;
+  color: var(--text);
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #171d28;
+  background: var(--bg-input);
 }
 
 .range-picker {
@@ -167,10 +101,9 @@ body.modal-open {
 }
 
 .view-toggle .btn.is-active {
-  background: linear-gradient(135deg, var(--brand), #be3535);
+  background: var(--accent-fill);
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 10px 24px rgba(190, 53, 53, 0.27);
 }
 
 /* ── Scheduler grid ───────────────────────────────────────────────── */
@@ -181,7 +114,7 @@ body.modal-open {
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  background: #0f141d;
+  background: var(--bg-secondary);
   max-height: calc(100vh - 220px);
   overflow-y: auto;
   overflow-x: auto;
@@ -189,8 +122,8 @@ body.modal-open {
 }
 
 .time-column {
-  background: #151a25;
-  border-right: 1px solid #2a354a;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -201,13 +134,13 @@ body.modal-open {
 .time-header {
   padding: 10px;
   font-weight: 700;
-  color: #c4d0e4;
-  border-bottom: 1px solid #2a354a;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
   text-align: center;
   position: sticky;
   top: 0;
   z-index: 4;
-  background: #151a25;
+  background: var(--bg-secondary);
 }
 
 .time-body {
@@ -221,7 +154,7 @@ body.modal-open {
   align-items: flex-start;
   justify-content: center;
   font-size: 0.75rem;
-  color: #91a0b8;
+  color: var(--text-muted);
   padding-top: 6px;
   border-bottom: 1px solid rgba(42, 53, 74, 0.45);
 }
@@ -234,18 +167,18 @@ body.modal-open {
 }
 
 .day-column {
-  border-right: 1px solid #2a354a;
+  border-right: 1px solid var(--border);
   position: relative;
-  background: #121822;
+  background: var(--bg-card);
   min-width: 160px;
 }
 
 .day-header {
   padding: 10px;
   font-weight: 700;
-  color: #d9e1ee;
-  border-bottom: 1px solid #2a354a;
-  background: #1b2231;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
   text-align: center;
   position: sticky;
   top: 0;
@@ -297,7 +230,7 @@ body.modal-open {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #dbe4f5;
+  color: var(--text);
   background: rgba(15, 20, 29, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 2px 6px;
@@ -338,7 +271,7 @@ body.modal-open {
 }
 
 .appointment-block.appointment {
-  background: #325a84;
+  background: #2f5784;
 }
 
 .appointment-block.block {
@@ -383,7 +316,7 @@ body.modal-open {
   left: 0;
   right: 0;
   height: 2px;
-  background: #ff4d6d;
+  background: var(--brand);
   z-index: 4;
 }
 
@@ -394,7 +327,7 @@ body.modal-open {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff4d6d;
+  background: var(--brand);
 }
 
 /* ── Month view ───────────────────────────────────────────────────── */
@@ -405,10 +338,10 @@ body.modal-open {
 }
 
 .month-cell {
-  border: 1px solid #2a354a;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 8px;
-  background: #141922;
+  background: var(--bg-secondary);
   min-height: 90px;
 }
 
@@ -424,7 +357,7 @@ body.modal-open {
 .month-count {
   margin-top: 6px;
   font-size: 0.78rem;
-  color: #c9d3e6;
+  color: var(--text-secondary);
 }
 
 .agenda-empty {
@@ -433,7 +366,7 @@ body.modal-open {
 
 .booking-message {
   margin: 8px 0 0;
-  color: #d9e1ee;
+  color: var(--text);
 }
 
 /* ── Responsive ───────────────────────────────────────────────────── */
@@ -467,9 +400,6 @@ body.modal-open {
   .day-header {
     font-size: 0.75rem;
     padding: 8px 6px;
-  }
-  .modal-card {
-    padding: 14px;
   }
   .appointment-block {
     font-size: 0.74rem;

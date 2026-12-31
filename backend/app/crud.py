@@ -7,9 +7,11 @@ from sqlalchemy.orm import Session
 
 if __package__:
     from . import models, schemas
+    from .services import consent_template_service
 else:
     import models  # type: ignore
     import schemas  # type: ignore
+    from services import consent_template_service  # type: ignore
 
 
 class AppointmentConflictError(Exception):
@@ -322,7 +324,13 @@ def create_consent(
         signed_at=payload.signed_at,
         signature_image_path=signature_image_path,
         signature_mime_type=signature_mime_type,
+        template_version_id=payload.template_version_id,
+        form_data=payload.form_data,
     )
+    if consent.template_version_id is None:
+        consent.template_version_id = consent_template_service.original_version_id(
+            db, consent
+        )
     db.add(consent)
     db.commit()
     db.refresh(consent)
@@ -375,6 +383,8 @@ def get_admin_consent(
         signature_mime_type=consent.signature_mime_type,
         signed_at=consent.signed_at,
         created_at=consent.created_at,
+        form_data=consent_template_service.consent_form_data(consent),
+        document=consent_template_service.document_for(db, consent),
     )
 
 
@@ -414,8 +424,12 @@ def update_consent(
     consent.therapist_name = payload.therapist_name
     consent.signature_text = payload.signature_text
     consent.signed_at = payload.signed_at
-    consent.signature_image_path = payload.signature_image_path
-    consent.signature_mime_type = payload.signature_mime_type
+    # The signature is uploaded apart, so keep the stored one unless a new one comes.
+    if payload.signature_image_path:
+        consent.signature_image_path = payload.signature_image_path
+        consent.signature_mime_type = payload.signature_mime_type
+    if payload.form_data is not None:
+        consent.form_data = payload.form_data
 
     db.add(consent)
     db.commit()
@@ -1493,6 +1507,7 @@ def search_consents(
     id_number: str | None,
     therapist_name: str | None,
     consent_type: models.ConsentType | None,
+    template_id: int | None,
     signed_from: date | None,
     signed_to: date | None,
     limit: int,
@@ -1519,6 +1534,12 @@ def search_consents(
         base = base.where(models.Consent.therapist_name.ilike(f"%{therapist_name}%"))
     if consent_type:
         base = base.where(models.Consent.consent_type == consent_type)
+    if template_id:
+        base = base.where(
+            models.Consent.template_version.has(
+                models.ConsentTemplateVersion.template_id == template_id
+            )
+        )
     if signed_from:
         base = base.where(models.Consent.signed_at >= signed_from)
     if signed_to:
@@ -1544,6 +1565,7 @@ def search_consents(
             therapist_name=consent.therapist_name,
             signed_at=consent.signed_at,
             created_at=consent.created_at,
+            template_name=consent.template_name,
         )
         for consent, client in rows
     ]
