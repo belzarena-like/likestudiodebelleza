@@ -70,7 +70,7 @@
           items: [
             { label: 'Generador QR', href: 'qr-generator.html', icon: 'qr' },
             { label: 'Vídeos', href: 'videos.html', icon: 'video' },
-            { label: 'Formación', href: 'training.html', icon: 'book' },
+            { label: 'Formación', href: 'https://crm.liliaby.com/crm/courses', icon: 'book', external: true },
           ],
         },
       ],
