@@ -8,6 +8,7 @@ import { sessionService } from '../../src/services/session.service.js';
 import { Toast } from '../../src/ui/components/toast.js';
 import { Modal } from '../../src/ui/components/modal.js';
 import { Loading } from '../../src/ui/components/loading.js';
+import { escapeHtml } from '../../src/core/utils.js';
 import { Form } from '../../src/ui/components/form.js';
 import { BonusCreator } from '../../src/ui/components/bonus-creator.js';
 import { PagoModal } from '../../src/ui/components/pago-modal.js';
@@ -241,19 +242,19 @@ class ClientsController {
           <div class="client-card-header">
             <div class="client-card-field">
               <span class="client-card-label">Nombre</span>
-              <span class="client-card-value">${item.full_name}</span>
+              <span class="client-card-value">${escapeHtml(item.full_name)}</span>
             </div>
             <div class="client-card-field">
               <span class="client-card-label">DNI/NIE</span>
-              <span class="client-card-value">${item.id_number}</span>
+              <span class="client-card-value">${escapeHtml(item.id_number)}</span>
             </div>
             <div class="client-card-field">
               <span class="client-card-label">Teléfono</span>
-              <span class="client-card-value">${item.phone || '—'}</span>
+              <span class="client-card-value">${escapeHtml(item.phone || '—')}</span>
             </div>
             <div class="client-card-field">
               <span class="client-card-label">Email</span>
-              <span class="client-card-value">${item.email || '—'}</span>
+              <span class="client-card-value">${escapeHtml(item.email || '—')}</span>
             </div>
             <div class="client-card-actions">
               <button class="btn btn-secondary btn-sm" data-edit-id="${item.id}" title="Editar cliente">
@@ -266,8 +267,8 @@ class ClientsController {
               <a href="whatsapp-chat.html?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.full_name)}" class="btn btn-success btn-sm" title="Chat WhatsApp">
                 WhatsApp
               </a>` : ''}
-              <button class="client-card-toggle" title="Ver historial">
-                ▼
+              <button class="client-card-toggle" title="Ver historial" aria-label="Ver historial">
+                <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"></use></svg>
               </button>
             </div>
 
@@ -418,13 +419,6 @@ class ClientsController {
     const sessionQuery = encodeURIComponent(client.phone || client.full_name || '');
 
     const waMessages = (whatsappData && whatsappData.messages) || [];
-    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    })[character]);
     const getTreatmentLabel = (session) => session.treatment_name || 'Sin tratamiento especificado';
     const getStatusFilterValue = (session) => session.status || '';
     const sessionTreatments = [...new Set(sessions.map(getTreatmentLabel))].sort((a, b) => a.localeCompare(b, 'es'));
@@ -506,7 +500,7 @@ class ClientsController {
                   <div class="history-item-date">${dateStr} ${timeStr}</div>
                 </div>
                 <div class="history-item-message-body">
-                  ${m.body || '<i>[Archivo adjunto / multimedia]</i>'}
+                  ${m.body ? escapeHtml(m.body) : '<i>[Archivo adjunto / multimedia]</i>'}
                 </div>
               </div>
             `;
@@ -546,8 +540,8 @@ class ClientsController {
                 <div class="history-item-date">${formatDate(c.signed_at)}</div>
               </div>
               <div class="history-item-meta">
-                <span><span class="history-item-meta-label">Áreas:</span> ${c.treatment_areas || '—'}</span>
-                <span><span class="history-item-meta-label">Profesional:</span> ${c.therapist_name || '—'}</span>
+                <span><span class="history-item-meta-label">Áreas:</span> ${escapeHtml(c.treatment_areas || '—')}</span>
+                <span><span class="history-item-meta-label">Profesional:</span> ${escapeHtml(c.therapist_name || '—')}</span>
               </div>
               <a href="consent-view.html?id=${c.id}" class="history-item-action" target="_blank">Ver detalle</a>
             </div>
@@ -607,7 +601,7 @@ class ClientsController {
                 return `
                   <div class="history-item history-item-session" data-history-entry data-treatment-index="${treatmentIndex}" data-status-index="${statusIndex}">
                     <div class="history-item-header">
-                      <div class="history-item-title">${session.treatment_name || 'Tratamiento sin especificar'}</div>
+                      <div class="history-item-title">${escapeHtml(session.treatment_name || 'Tratamiento sin especificar')}</div>
                       <div class="history-item-session-meta">
                         <div class="history-item-date">${formatDate(session.created_at)}</div>
                         <span class="history-item-badge ${getStatusClass(session.status)}">${getStatusLabel(session.status)}</span>
@@ -615,7 +609,7 @@ class ClientsController {
                     </div>
                     <div class="history-item-meta">
                       <span>Sesiones: ${session.completed_sessions} / ${session.planned_sessions}</span>
-                      ${session.notes ? `<span><span class="history-item-meta-label">Notas:</span> ${session.notes}</span>` : ''}
+                      ${session.notes ? `<span><span class="history-item-meta-label">Notas:</span> ${escapeHtml(session.notes)}</span>` : ''}
                     </div>
                   </div>
                 `;
@@ -651,15 +645,15 @@ class ClientsController {
           ${appointments.map(a => `
             <div class="history-item history-item-appointment" data-history-entry>
               <div class="appointment-card-header">
-                <div class="history-item-title">${a.service_name}</div>
+                <div class="history-item-title">${escapeHtml(a.service_name)}</div>
                 <div class="history-item-date">${formatDate(a.appointment_date)}</div>
                 <span class="history-item-badge ${getStatusClass(a.status)}">${getStatusLabel(a.status)}</span>
               </div>
               <div class="history-item-meta">
-                <span><span class="appointment-card-label">Profesional:</span> ${a.professional_name || '—'}</span>
+                <span><span class="appointment-card-label">Profesional:</span> ${escapeHtml(a.professional_name || '—')}</span>
                 <span><span class="appointment-card-label">Hora:</span> ${formatTime(a.start_time)} - ${formatTime(a.end_time)}</span>
               </div>
-              ${a.notes ? `<div class="appointment-card-note"><span class="appointment-card-label">Notas:</span> ${a.notes}</div>` : ''}
+              ${a.notes ? `<div class="appointment-card-note"><span class="appointment-card-label">Notas:</span> ${escapeHtml(a.notes)}</div>` : ''}
             </div>
           `).join('')}
           `
@@ -692,13 +686,13 @@ class ClientsController {
           ${payments.map(p => `
             <div class="history-item history-item-compact" data-history-entry>
               <div class="history-item-header">
-                <div class="history-item-title">${p.description || 'Pago'}</div>
+                <div class="history-item-title">${escapeHtml(p.description || 'Pago')}</div>
                 <div class="history-item-date">${formatDate(p.payment_date)}</div>
               </div>
               <div class="history-item-payment-meta">
                 <div class="history-item-meta">
-                  <span><span class="history-item-meta-label">Método:</span> ${p.payment_method || '—'}</span>
-                  ${p.service_name ? `<span><span class="history-item-meta-label">Servicio:</span> ${p.service_name}</span>` : ''}
+                  <span><span class="history-item-meta-label">Método:</span> ${escapeHtml(p.payment_method || '—')}</span>
+                  ${p.service_name ? `<span><span class="history-item-meta-label">Servicio:</span> ${escapeHtml(p.service_name)}</span>` : ''}
                 </div>
                 <div class="history-item-payment-total">
                 <span class="history-item-amount">${parseFloat(p.amount).toFixed(2)} €</span>

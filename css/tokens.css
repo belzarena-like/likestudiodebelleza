@@ -65,6 +65,7 @@
   --ui-control-height-sm: 36px;
   --ui-motion-fast: 160ms ease;
   --sidebar-width: 248px;
+  --tabbar-height: 0px; /* set on phones, see menu-component.css */
 
   --font-body: "Manrope", system-ui, sans-serif;
   --font-display: "Playfair Display", Georgia, serif;

@@ -78,6 +78,10 @@ img {
   transition: background var(--ui-motion-fast), border-color var(--ui-motion-fast);
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn:hover:not(:disabled) {
   background: var(--accent-fill-hover);
 }

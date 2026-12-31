@@ -16,12 +16,6 @@
     grid-template-columns: 280px 1fr 300px;
   }
 }
-@media (max-width: 880px) {
-  .chat-layout, .chat-layout.has-right-panel {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-}
 
 /* Sidebar List */
 .conversations-sidebar {
@@ -420,4 +414,74 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-top: 0.15rem;
+}
+
+.chat-header { gap: 0.5rem; }
+.chat-header-actions { display: flex; gap: 0.5rem; }
+.chat-back { display: none; }
+.chat-user-details { min-width: 0; margin-right: auto; }
+
+/* ── Phones: the list, or one chat filling the screen ────────────────── */
+@media (max-width: 880px) {
+  .chat-page {
+    width: 100%;
+    padding: 0;
+  }
+
+  .chat-page > :is(.page-title, .page-subtitle) { display: none; }
+
+  .chat-layout,
+  .chat-layout.has-right-panel {
+    display: block;
+    height: calc(100dvh - 60px - var(--tabbar-height));
+    min-height: 0;
+  }
+
+  /* The bottom bar hides while typing, so the chat takes that room. */
+  .chat-page:has(.chat-input:focus) .chat-layout { height: calc(100dvh - 60px); }
+
+  .conversations-sidebar,
+  .chat-main,
+  .client-detail-sidebar {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .chat-main,
+  .is-chat-open .conversations-sidebar,
+  .has-right-panel .chat-main { display: none; }
+
+  .is-chat-open:not(.has-right-panel) .chat-main { display: flex; }
+
+  .chat-back {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    margin-left: -0.6rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .chat-refresh { display: none; }
+  .chat-header { padding: 0.5rem 0.9rem; }
+  .chat-footer { padding: 0.6rem 0.75rem; }
+  .chat-input { min-width: 0; }
+  .chat-messages { padding: 0.9rem; }
+  .msg-bubble-wrap { max-width: 85%; }
+
+  .chat-user-name,
+  .chat-user-phone {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chat-user-details > div:last-child { min-width: 0; }
 }

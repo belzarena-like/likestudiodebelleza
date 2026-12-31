@@ -913,10 +913,16 @@
     flex: 1 1 100%;
   }
 
-  .stat-card {
-    min-width: 100%;
-    padding: 0.75rem;
-  }
+  .sessions-subtitle { display: none; }
+  .sessions-header { margin-bottom: 0.75rem; }
+
+  .filters-bar { gap: 0.6rem; padding: 0.75rem; }
+  .filters-bar .filter-group { min-width: 0; flex: 1 1 calc(50% - 0.3rem); }
+  .filters-bar .filter-group:has(#search-filter) { min-width: 0; flex: 1 1 60%; }
+  .filters-bar .filter-actions { align-self: flex-end; width: auto; }
+
+  .stats-bar { flex-wrap: nowrap; gap: 0.5rem; }
+  .stat-card { min-width: 0; flex: 1; padding: 0.65rem; }
   .stat-value { font-size: 1.25rem; }
 }
 
